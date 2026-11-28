@@ -1,0 +1,565 @@
+import React, { useState } from "react";
+import heroImg from "../assets/nabl_laboratory_water_testing.webp";
+import waterImg from "../assets/water_quality_testing_lab.webp";
+import riceMilkImg from "../assets/agricultural_lab_rice_milk.webp";
+import feedImg from "../assets/animal_feed_lab_testing.webp";
+import bioweLogo from "../assets/biowe-logo.png";
+import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Menu, X, Award, Layers, Pipette } from "lucide-react";
+
+export default function App() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [form, setForm] = useState({ name: "", company: "", sample: "Water", message: "" });
+  const [activeSection, setActiveSection] = useState("home");
+  const [navTick, setNavTick] = useState(0);
+
+  const scrollTo = (id: string) => {
+    setActiveSection(id);
+    setNavTick((t) => t + 1);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    setMobileOpen(false);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert("Thank you! Our team will contact you within 24h");
+    setForm({ name: "", company: "", sample: "Water", message: "" });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F6F8FB] text-[#0F2540] antialiased selection:bg-[#0E9F8F]/20 overflow-x-hidden">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap');
+        h1,h2 { font-family: 'Fraunces', serif; letter-spacing: -0.02em; }
+        body { font-family: 'Instrument Sans', sans-serif; }
+        html { overflow-x: hidden; }
+      `}</style>
+
+      {/* Top Bar */}
+      <div className="bg-[#0F2540] text-white/80 text-[11px] md:text-[12px] tracking-wide w-full">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-[36px] flex items-center justify-between overflow-hidden">
+          <div className="flex items-center gap-3 md:gap-5">
+            <span className="inline-flex items-center gap-1.5 font-medium text-white">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0E9F8F]" /> NABL ACCREDITED
+            </span>
+            <span className="hidden md:inline opacity-30">|</span>
+            <span className="hidden md:inline">ISO/IEC 17025:2017</span>
+            <span className="hidden md:inline opacity-30">|</span>
+            <span className="hidden md:inline-flex items-center gap-1"><MapPin className="w-3 h-3" /> Vijayawada, Andhra Pradesh</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden md:flex items-center gap-1.5"><Phone className="w-3 h-3" /> +91 9XXXX XXXXX</span>
+            <span className="flex items-center gap-1.5"><Mail className="w-3 h-3" /> info@biowecentre.com</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/60 w-full overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <img src={bioweLogo} alt="BIOWE" className="h-8 md:h-9 w-auto" />
+            <div className="leading-none">
+              <div className="flex items-baseline gap-1">
+                <span className="font-light text-[16px] md:text-[18px] tracking-[0.15em] text-[#0F2540]/70">CENTRE</span>
+              </div>
+              <div className="text-[9px] tracking-[0.2em] text-[#0E9F8F] font-semibold mt-0.5">PRECISION • INTEGRITY</div>
+            </div>
+          </div>
+
+          <nav className="hidden lg:flex items-center gap-2 text-[13.5px] font-medium" data-nav-tick={navTick} data-active={activeSection}>
+            {[
+              ["Home", "home"],
+              ["About", "about"],
+              ["Approach", "approach"],
+              ["Services", "services"],
+              ["Accreditation", "accreditation"],
+              ["Industries", "industries"],
+              ["Contact", "contact"],
+            ].map(([label, id]) => (
+              <button key={id} data-testid={`nav-${id}`} data-active={activeSection===id ? "true" : "false"} onClick={() => scrollTo(id)} className={`px-3.5 py-2 rounded-full transition-colors ${activeSection===id ? "bg-[#0F2540] text-white" : "text-[#0F2540]/70 hover:text-[#0F2540] hover:bg-slate-100"}`}>
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button onClick={() => scrollTo("contact")} className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#0F2540] text-white text-[13px] font-semibold hover:bg-[#122d4d] transition-colors">
+              <span>Get Quote</span>
+            </button>
+            <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+        {mobileOpen && (
+          <div className="lg:hidden border-t bg-white px-5 py-6 space-y-1">
+            {[
+              ["Home", "home"],
+              ["About", "about"],
+              ["Approach", "approach"],
+              ["Services", "services"],
+              ["Accreditation", "accreditation"],
+              ["Industries", "industries"],
+              ["Contact", "contact"],
+            ].map(([label, id]) => (
+              <button key={id} onClick={() => scrollTo(id)} className={`w-full text-left py-3 text-[15px] font-medium border-b border-slate-100 last:border-0 ${activeSection===id ? "text-[#0E9F8F]" : ""}`}>
+                {label}
+                {activeSection===id && <span className="ml-2 text-[10px] bg-[#0F2540] text-white px-2 py-0.5 rounded-full">ACTIVE</span>}
+              </button>
+            ))}
+            <button onClick={() => scrollTo("contact")} className="w-full mt-3 h-11 rounded-full bg-[#0F2540] text-white font-semibold">Get Quote</button>
+          </div>
+        )}
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="max-w-[1280px] mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-16 md:pb-24 overflow-hidden">
+        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-[11px] font-semibold tracking-wide">
+              <Award className="w-3.5 h-3.5 text-[#0E9F8F]" />
+              NABL ACCREDITED LABORATORY — ISO/IEC 17025:2017
+            </div>
+            <h1 className="mt-6 text-[38px] md:text-[56px] leading-[0.95] text-[#0F2540]">
+              Empowering Industries with <span className="text-[#0E9F8F]">Accurate, Certified</span> Testing
+            </h1>
+            <p className="mt-5 text-[15.5px] md:text-[17px] leading-[1.6] text-[#0F2540]/65 max-w-[560px]">
+              BIOWE Centre is Vijayawada's trusted NABL-accredited laboratory dedicated to provide quality testing services ensuring high standard of accuracy and service for Water, Milk, Rice & Animal Feed.
+            </p>
+
+            <div className="mt-8 grid grid-cols-3 gap-3 md:gap-4 max-w-[480px]">
+              {[
+                ["1000+", "Monthly Tests"],
+                ["99.2%", "On-time Reports"],
+                ["8+", "Industries Served"],
+              ].map(([val, label]) => (
+                <div key={label} className="bg-white rounded-2xl border border-slate-200 p-4 shadow-[0_8px_24px_rgba(15,37,64,0.06)]">
+                  <div className="text-[22px] font-bold leading-none text-[#0F2540]">{val}</div>
+                  <div className="text-[11px] mt-1.5 text-[#0F2540]/60 font-medium">{label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button onClick={() => scrollTo("contact")} className="h-[48px] px-7 rounded-full bg-[#0F2540] text-white font-semibold text-[14px] hover:bg-black transition-colors inline-flex items-center gap-2">
+                Schedule Testing <span className="w-6 h-6 rounded-full bg-white/15 grid place-items-center">→</span>
+              </button>
+              <button onClick={() => alert("Scope PDF would download here - ISO/IEC 17025:2017 accredited parameters list")} className="h-[48px] px-7 rounded-full bg-white border border-slate-200 font-semibold text-[14px] hover:bg-slate-50 transition-colors">
+                Download Scope
+              </button>
+            </div>
+
+            <div className="mt-6 flex items-center gap-2 text-[12px] text-[#0F2540]/50">
+              <div className="w-8 h-[1px] bg-slate-300" />
+              Precision in Every Test. Integrity in Every Result.
+            </div>
+          </div>
+
+          <div className="relative w-full">
+            <div className="relative rounded-[28px] overflow-hidden bg-white border border-slate-200 shadow-[0_24px_64px_rgba(15,37,64,0.12)] aspect-[4/3.2] md:aspect-[4/3]">
+              <img src={heroImg} alt="NABL Laboratory" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/30 via-transparent to-transparent" />
+            </div>
+
+            <div className="absolute left-3 md:left-4 top-[16%] bg-white rounded-2xl border border-slate-200 shadow-[0_16px_32px_rgba(15,37,64,0.12)] px-4 py-3 flex items-center gap-3 max-w-[220px]">
+              <div className="w-10 h-10 rounded-xl bg-[#0E9F8F]/10 grid place-items-center"><ShieldCheck className="w-5 h-5 text-[#0E9F8F]" /></div>
+              <div>
+                <div className="text-[12px] font-bold">Traceability Assured</div>
+                <div className="text-[11px] text-slate-500">LIMS • Calibrated Equipment</div>
+              </div>
+            </div>
+
+            <div className="absolute right-3 md:right-4 bottom-[16%] bg-[#0F2540] text-white rounded-2xl shadow-[0_16px_32px_rgba(15,37,64,0.2)] px-5 py-4">
+              <div className="text-[11px] opacity-60 tracking-wide font-semibold">ACCREDITATION</div>
+              <div className="text-[14px] font-bold mt-1">ISO 17025:2017</div>
+              <div className="text-[11px] opacity-70 mt-1">NABL Certified • TC-XXXX</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Strip */}
+      <section className="bg-[#0F2540] border-y border-[#0F2540] w-full overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-7 md:py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="text-[13px] md:text-[14px] font-medium text-white/70 text-center md:text-left max-w-[420px]">
+            Building Trust in Testing, Calibration & Medical Laboratory Results Across India and the World
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {[
+              ["NABL", "Accredited Lab"],
+              ["ISO 17025", "2017 Compliant"],
+              ["FSSAI", "Compliant"],
+              ["BIS 10500", "Drinking Water"],
+            ].map(([k, v]) => (
+              <div key={k} className="inline-flex items-center gap-2.5 px-4 h-11 rounded-full bg-white/10 border border-white/15">
+                <div className="w-6 h-6 rounded-full bg-[#0E9F8F] text-white grid place-items-center text-[9px] font-bold">{k[0]}</div>
+                <div className="leading-tight">
+                  <div className="text-[11px] font-bold tracking-wide text-white">{k}</div>
+                  <div className="text-[10px] text-white/60">{v}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="bg-[#E8EFF9] border-b border-[#D9E6F5] w-full overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 overflow-hidden">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+          <div>
+            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">ABOUT BIOWE CENTRE • VIJAYAWADA</div>
+            <h2 className="mt-4 text-[28px] md:text-[40px] leading-[1.05]">With state-of-the-art equipment, standardized procedures, and a team of qualified experts.</h2>
+            <p className="mt-5 text-[15px] leading-[1.7] text-[#0F2540]/65">
+              We provide dependable results that help industries maintain regulatory compliance and product excellence. Located in Vijayawada, Andhra Pradesh — the rice bowl and aquaculture hub of India — we understand local industry needs with global standards.
+            </p>
+            <p className="mt-4 text-[15px] leading-[1.7] text-[#0F2540]/65">
+              Empowering laboratories with internationally recognised accreditation. Building trust through transparent processes, calibrated instrumentation, and documented traceability.
+            </p>
+
+            <div className="mt-8 grid gap-3">
+              {[
+                ["Advanced Instrumentation", "HPLC, GC, AAS, UV-Vis, Microbiology suites"],
+                ["Qualified Experts", "Microbiologists, Chemists & QA reviewers"],
+                ["LIMS-Enabled Traceability", "Sample ID → Report with audit trail"],
+              ].map(([t, d]) => (
+                <div key={t} className="flex gap-3 p-4 rounded-2xl bg-white border border-slate-200">
+                  <div className="w-9 h-9 rounded-xl bg-[#0F2540] text-white grid place-items-center shrink-0"><Check className="w-4 h-4" /></div>
+                  <div>
+                    <div className="text-[13.5px] font-semibold">{t}</div>
+                    <div className="text-[12.5px] text-slate-500 mt-0.5">{d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="rounded-[24px] overflow-hidden border border-slate-200 bg-white shadow-[0_20px_48px_rgba(15,37,64,0.08)]">
+              <img src={waterImg} alt="Water quality testing lab" className="w-full h-[420px] object-cover" />
+              <div className="p-5 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#F6F8FB] border grid place-items-center"><FlaskConical className="w-5 h-5" /></div>
+                  <div>
+                    <div className="text-[13px] font-semibold">ISO 10500 & IS 14543 Testing</div>
+                    <div className="text-[11px] text-slate-500">NABL Scope • Chemical & Micro</div>
+                  </div>
+                </div>
+                <div className="text-[11px] px-3 py-1.5 rounded-full bg-[#0E9F8F]/10 text-[#0E9F8F] font-semibold">Live Lab</div>
+              </div>
+            </div>
+            <div className="absolute bottom-4 left-4 hidden md:flex bg-[#0F2540] text-white rounded-2xl p-4 gap-3 shadow-xl max-w-[280px]">
+              <Pipette className="w-5 h-5 text-[#0E9F8F] shrink-0 mt-0.5" />
+              <div className="text-[12.5px] leading-[1.5]">“We follow systematic procedures and quality-controlled practices throughout — from receiving to reporting.”</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Approach */}
+      <section id="approach" className="bg-white border-y border-slate-200 py-16 md:py-24 w-full overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8">
+          <div className="max-w-[760px]">
+            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">OUR APPROACH</div>
+            <h2 className="mt-3 text-[26px] md:text-[36px] leading-[1.1]">Testing is not simply about generating numbers — it is about generating confidence.</h2>
+            <p className="mt-4 text-[14.5px] text-slate-500 leading-[1.6]">We maintain careful attention to accuracy, traceability, and consistency across every sample lifecycle.</p>
+          </div>
+
+          <div className="mt-10 relative">
+            <div className="hidden md:block absolute top-[32px] left-[60px] right-[60px] h-[2px] bg-gradient-to-r from-[#0F2540]/10 via-[#0E9F8F]/30 to-[#0F2540]/10 max-w-full" />
+            <div className="grid md:grid-cols-5 gap-4">
+              {[
+                { n: "01", t: "Receiving & Identification", d: "Chain of custody, sample coding, LIMS entry", icon: Layers },
+                { n: "02", t: "Testing", d: "Chemical & Microbiological per SOPs", icon: Beaker },
+                { n: "03", t: "Analysis", d: "Instrumental analysis & cross-checks", icon: Microscope },
+                { n: "04", t: "Quality Review", d: "Technical manager review & QA", icon: FileCheck },
+                { n: "05", t: "Reporting & Certification", d: "NABL-endorsed test reports", icon: Award },
+              ].map((s) => (
+                <div key={s.n} className="relative bg-[#F6F8FB] border border-slate-200 rounded-[20px] p-5">
+                  <div className="w-12 h-12 rounded-2xl bg-white border shadow-sm grid place-items-center relative z-10">
+                    <s.icon className="w-5 h-5 text-[#0F2540]" />
+                  </div>
+                  <div className="mt-4 text-[11px] font-bold tracking-wide text-[#0E9F8F]">{s.n}</div>
+                  <div className="mt-1 text-[14px] font-semibold leading-tight">{s.t}</div>
+                  <div className="mt-2 text-[12px] leading-[1.5] text-slate-500">{s.d}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 overflow-hidden">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">TESTING SCOPE</div>
+            <h2 className="mt-3 text-[30px] md:text-[42px] leading-[0.95]">Comprehensive Testing Scope</h2>
+          </div>
+          <p className="max-w-[440px] text-[14px] leading-[1.6] text-slate-500">NABL-accredited parameters for water, milk, rice and feed — aligned to IS, APHA, FSSAI and export requirements.</p>
+        </div>
+
+        <div className="mt-10 grid md:grid-cols-2 gap-5">
+          {[
+            {
+              title: "Water & Waste Water",
+              subtitle: "Packaged Water IS 14543, Drinking Water IS 10500, Waste Water APHA",
+              img: waterImg,
+              tags: ["pH, TDS, Hardness", "Microbiology", "Heavy Metals"],
+              icon: Droplet,
+            },
+            {
+              title: "Milk & Dairy",
+              subtitle: "Fat, SNF, Protein, Adulterants, Microbial Load — FSSAI compliance",
+              img: riceMilkImg,
+              tags: ["Milk Fat & SNF", "Adulteration Panel", "Total Plate Count"],
+              icon: Beaker,
+            },
+            {
+              title: "Rice Quality",
+              subtitle: "Chemical Analysis - Moisture, Protein, Amylose, Pesticide Residues, Aflatoxin",
+              img: riceMilkImg,
+              tags: ["Moisture & Protein", "Pesticide Residues", "Aflatoxin B1/B2/G1/G2"],
+              icon: Wheat,
+            },
+            {
+              title: "Animal Feed - Poultry & Aqua",
+              subtitle: "Moisture, Crude Protein, Crude Fat, Ash — BIS & industry specs",
+              img: feedImg,
+              tags: ["Crude Protein", "Crude Fat & Fibre", "Calcium & Phosphorus"],
+              icon: Fish,
+            },
+          ].map((c) => (
+            <div key={c.title} className="group bg-white rounded-[24px] border border-slate-200 overflow-hidden shadow-[0_8px_24px_rgba(15,37,64,0.05)] hover:shadow-[0_16px_40px_rgba(15,37,64,0.10)] transition-shadow w-full">
+              <div className="relative h-[220px] overflow-hidden">
+                <img src={c.img} alt={c.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/70 via-[#0F2540]/10 to-transparent" />
+                <div className="absolute top-4 left-4 bg-white rounded-full px-3 py-1.5 flex items-center gap-2 text-[11px] font-bold shadow">
+                  <c.icon className="w-3.5 h-3.5" /> {c.title.toUpperCase()}
+                </div>
+                <div className="absolute bottom-4 left-4 right-4">
+                  <h3 className="text-white text-[20px] font-semibold leading-tight">{c.title}</h3>
+                  <p className="text-white/70 text-[12px] mt-1 leading-[1.5]">{c.subtitle}</p>
+                </div>
+              </div>
+              <div className="p-4 flex flex-wrap gap-2">
+                {c.tags.map((t) => (
+                  <span key={t} className="text-[11px] px-3 py-1.5 rounded-full bg-[#F6F8FB] border border-slate-200 font-medium text-[#0F2540]/70">{t}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 grid md:grid-cols-2 gap-4">
+          <div className="rounded-[20px] bg-[#0F2540] text-white p-6 flex gap-4">
+            <div className="w-10 h-10 rounded-xl bg-white/10 grid place-items-center shrink-0"><Microscope className="w-5 h-5" /></div>
+            <div>
+              <div className="font-semibold text-[14px]">Microbiology Testing</div>
+              <div className="text-[12.5px] text-white/60 mt-1 leading-[1.5]">Total Coliforms, E. coli, Yeast & Mould, Salmonella, APC as per IS / APHA / FSSAI methods. Sterile environment, autoclaved media, incubated validation.</div>
+            </div>
+          </div>
+          <div className="rounded-[20px] bg-white border border-slate-200 p-6 flex gap-4">
+            <div className="w-10 h-10 rounded-xl bg-[#0E9F8F]/10 grid place-items-center shrink-0"><FlaskConical className="w-5 h-5 text-[#0E9F8F]" /></div>
+            <div>
+              <div className="font-semibold text-[14px] text-[#0F2540]">Chemical Testing</div>
+              <div className="text-[12.5px] text-slate-500 mt-1 leading-[1.5]">Rice chemistry, proximate analysis, adulterants screening, preservatives, pesticide residues by GC, minerals by AAS — calibrated traceability.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Accreditation */}
+      <section id="accreditation" className="bg-[#0F2540] text-white py-16 md:py-24 relative overflow-hidden w-full">
+        <div className="pointer-events-none absolute top-0 right-0 w-[320px] h-[320px] rounded-full bg-[#0E9F8F]/20 blur-[60px]" />
+        <div className="pointer-events-none absolute bottom-0 left-0 w-[320px] h-[320px] rounded-full bg-white/[0.04] blur-[50px]" />
+        <div className="relative max-w-[1280px] mx-auto px-5 md:px-8 grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold tracking-wide">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#0E9F8F]" /> NABL ACCREDITED • ISO/IEC 17025:2017
+            </div>
+            <h2 className="mt-6 text-[28px] md:text-[38px] leading-[1.05]">Internationally Recognised Competence for Testing Laboratories</h2>
+            <p className="mt-4 text-[14.5px] leading-[1.7] text-white/60">ISO/IEC 17025:2017 specifies the general requirements for the competence to carry out tests and calibrations. NABL accreditation demonstrates technical competence and impartiality — giving your customers and regulators confidence.</p>
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              {[
+                "Management system & impartiality",
+                "Validated methods & equipment calibration",
+                "Competent personnel & environment control",
+                "Traceability, uncertainty & quality assurance",
+              ].map((t) => (
+                <div key={t} className="flex gap-2 text-[12.5px] text-white/80"><Check className="w-4 h-4 text-[#0E9F8F] shrink-0 mt-0.5" />{t}</div>
+              ))}
+            </div>
+          </div>
+          <div className="bg-white text-[#0F2540] rounded-[24px] p-6 md:p-8 shadow-[0_24px_64px_rgba(0,0,0,0.25)]">
+            <div className="flex items-center justify-between">
+              <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">WHAT IT MEANS FOR YOU</div>
+              <div className="w-8 h-8 rounded-full bg-[#0F2540] text-white grid place-items-center text-[12px] font-bold">✓</div>
+            </div>
+            <div className="mt-6 grid gap-5">
+              {[
+                { k: "Accepted Reports", v: "NABL-endorsed test reports accepted by FSSAI, BIS, APEDA and export bodies." },
+                { k: "Regulatory Compliance", v: "Meet IS 10500, IS 14543, FSSAI and customer-specific specifications." },
+                { k: "Reduced Risk", v: "Accurate data prevents product recalls, export rejections and brand risk." },
+              ].map((i) => (
+                <div key={i.k} className="flex gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#F6F8FB] border grid place-items-center shrink-0"><Award className="w-5 h-5" /></div>
+                  <div>
+                    <div className="text-[13.5px] font-semibold">{i.k}</div>
+                    <div className="text-[12.5px] text-slate-500 leading-[1.5] mt-1">{i.v}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 p-4 rounded-2xl bg-[#F6F8FB] border flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#0F2540] text-white grid place-items-center text-[10px] font-bold">NABL</div>
+              <div className="text-[11px] leading-[1.4] text-slate-600"><b className="text-[#0F2540]">Certificate No. TC-XXXX</b> • Valid • Scope includes Chemical & Biological testing • Vijayawada facility</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section id="industries" className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 overflow-hidden">
+        <div className="flex flex-col md:flex-row justify-between gap-4">
+          <h2 className="text-[28px] md:text-[40px] leading-[0.95] max-w-[420px]">Clients & Industries Served Across Andhra Pradesh</h2>
+          <p className="max-w-[360px] text-[14px] text-slate-500 leading-[1.6]">From Vijayawada's bottling plants to Krishna district rice mills and coastal aqua feed units — we serve the backbone of AP's food economy.</p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          {[
+            ["Manufacturing", "QA/QC compliance, raw material checks"],
+            ["Food & Agriculture", "FSSAI, APEDA export testing"],
+            ["Dairy Industry", "Milk, curd, ghee, paneer"],
+            ["Poultry Farms", "Feed & water quality, farm audit"],
+            ["Aquaculture", "Aqua feed, pond water, shrimp testing"],
+            ["Water Plants & Bottling", "IS 14543 / 10500 full panel"],
+            ["Rice Mills & Exporters", "Rice chemical & residue panel"],
+            ["Environmental & R&D", "Agencies, Colleges, Research labs"],
+          ].map(([title, desc]) => (
+            <div key={title} className="bg-white rounded-[18px] border border-slate-200 p-5 hover:border-[#0E9F8F]/30 transition-colors">
+              <div className="w-9 h-9 rounded-xl bg-[#F6F8FB] border grid place-items-center"><Layers className="w-4 h-4 text-[#0F2540]" /></div>
+              <div className="mt-4 text-[13.5px] font-semibold leading-tight">{title}</div>
+              <div className="mt-1.5 text-[11.5px] text-slate-500 leading-[1.4]">{desc}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Why Choose */}
+      <section className="bg-white border-y border-slate-200 py-16 md:py-20 w-full overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8">
+          <div className="max-w-[720px] mx-auto text-center">
+            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">WHY CHOOSE BIOWE CENTRE</div>
+            <h2 className="mt-3 text-[28px] md:text-[38px] leading-[1.05]">Accuracy, Speed & Compliance — in one trusted partner</h2>
+          </div>
+          <div className="mt-10 grid md:grid-cols-3 gap-5">
+            {[
+              { icon: ShieldCheck, title: "Accuracy & Reliability", desc: "NABL-accredited methods, calibrated instruments (HPLC, GC, AAS), inter-lab comparisons, and documented uncertainty for defensible results." },
+              { icon: Clock, title: "Fast Turnaround & Traceability", desc: "LIMS-driven workflow, barcode sample ID, automated reporting. 99.2% on-time reports with full audit trail from receipt to certificate." },
+              { icon: FileCheck, title: "Regulatory Compliance Support", desc: "We guide you through IS 10500, IS 14543, FSSAI and APEDA requirements — helping you pass inspections and export clearances without retesting." },
+            ].map((f) => (
+              <div key={f.title} className="rounded-[22px] bg-[#F6F8FB] border border-slate-200 p-7">
+                <div className="w-11 h-11 rounded-2xl bg-[#0F2540] text-white grid place-items-center"><f.icon className="w-5 h-5" /></div>
+                <div className="mt-5 text-[16px] font-semibold">{f.title}</div>
+                <div className="mt-2.5 text-[13px] leading-[1.6] text-slate-500">{f.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 overflow-hidden">
+        <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-6 md:gap-8">
+          <div className="bg-white rounded-[24px] border border-slate-200 overflow-hidden">
+            <div className="h-[220px] bg-[#0F2540] relative grid place-items-center overflow-hidden">
+              <div className="absolute inset-0 opacity-40">
+                <div className="w-full h-full" style={{ backgroundImage: `radial-gradient(circle at 30% 40%, #0E9F8F 1px, transparent 1px)`, backgroundSize: '22px 22px' }} />
+              </div>
+              <div className="relative text-center text-white">
+                <MapPin className="w-8 h-8 mx-auto text-[#0E9F8F]" />
+                <div className="mt-3 font-semibold">Vijayawada, Andhra Pradesh</div>
+                <div className="text-[12px] text-white/60 mt-1">16.5062° N, 80.6480° E • Krishna District</div>
+                <div className="mt-3 inline-flex px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">Map View • NABL Lab Location</div>
+              </div>
+            </div>
+            <div className="p-6">
+              <div className="text-[13px] font-semibold">BIOWE Centre — NABL Accredited Lab</div>
+              <div className="mt-3 space-y-3 text-[13px] text-slate-600">
+                <div className="flex gap-2.5"><MapPin className="w-4 h-4 shrink-0 mt-0.5" /> <span>Plot No. XX, Auto Nagar / Industrial Area, Vijayawada - 520007, Andhra Pradesh, India</span></div>
+                <div className="flex gap-2.5"><Phone className="w-4 h-4 shrink-0 mt-0.5" /> +91 9XXXX XXXXX, +91 9XXXX XXXXX</div>
+                <div className="flex gap-2.5"><Mail className="w-4 h-4 shrink-0 mt-0.5" /> info@biowecentre.com • reports@biowecentre.com</div>
+              </div>
+              <div className="mt-5 flex gap-2">
+                <div className="text-[11px] px-3 py-1.5 rounded-full bg-[#F6F8FB] border">Mon - Sat: 9:30AM - 6:30PM</div>
+                <div className="text-[11px] px-3 py-1.5 rounded-full bg-[#0E9F8F]/10 text-[#0E9F8F] font-semibold">Sample Pickup Available</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-[24px] border border-slate-200 p-6 md:p-8 shadow-[0_12px_32px_rgba(15,37,64,0.06)]">
+            <div className="flex items-center justify-between">
+              <h3 className="text-[20px] font-semibold">Schedule Your Testing</h3>
+              <span className="text-[11px] px-2.5 py-1 rounded-full bg-[#0F2540] text-white font-semibold">24H RESPONSE</span>
+            </div>
+            <p className="mt-2 text-[13px] text-slate-500">Fill details — our QA team will confirm method, TAT & pricing within 24 hours.</p>
+
+            <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label className="text-[11px] font-semibold tracking-wide text-slate-500">YOUR NAME</label>
+                  <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="mt-1.5 w-full h-11 rounded-xl border border-slate-200 px-4 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]" placeholder="Dr. Ramesh Kumar" />
+                </div>
+                <div>
+                  <label className="text-[11px] font-semibold tracking-wide text-slate-500">COMPANY / MILL / FARM</label>
+                  <input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="mt-1.5 w-full h-11 rounded-xl border border-slate-200 px-4 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]" placeholder="Sri Lakshmi Rice Mill" />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold tracking-wide text-slate-500">SAMPLE TYPE</label>
+                <div className="mt-1.5 grid grid-cols-3 md:grid-cols-5 gap-2">
+                  {["Water", "Milk", "Rice", "Poultry Feed", "Aqua Feed"].map((s) => (
+                    <button key={s} type="button" onClick={() => setForm({ ...form, sample: s })} className={`h-10 rounded-full border text-[12px] font-medium transition-colors ${form.sample === s ? "bg-[#0F2540] text-white border-[#0F2540]" : "bg-[#F6F8FB] border-slate-200 text-slate-600 hover:bg-white"}`}>
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold tracking-wide text-slate-500">TEST REQUIREMENTS / MESSAGE</label>
+                <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={4} className="mt-1.5 w-full rounded-xl border border-slate-200 p-4 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F] resize-none" placeholder="Eg: Need IS 10500 full drinking water test + microbiology for 3 borewell samples. Need report for panchayat submission." />
+              </div>
+
+              <button type="submit" className="h-12 rounded-full bg-[#0E9F8F] text-white font-semibold text-[14px] hover:bg-[#0c8a7c] transition-colors">
+                Submit Request — Get Quote in 24h
+              </button>
+              <div className="text-[11px] text-slate-400 text-center">By submitting, you agree to our quality policy & sample handling SOPs. No spam.</div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#0F2540] text-white/70 border-t border-white/10 w-full overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <img src={bioweLogo} alt="BIOWE" className="h-8 w-auto" />
+            <div>
+              <div className="text-white font-semibold text-[13px] tracking-wide">BIOWE CENTRE © 2026 • NABL Accredited • Vijayawada, Andhra Pradesh</div>
+              <div className="text-[11px] mt-0.5">ISO/IEC 17025:2017 • Chemical & Biological Testing • Traceable • Impartial • Confidential</div>
+            </div>
+          </div>
+          <div className="text-[11px] flex gap-4">
+            <span>Precision in Every Test.</span>
+            <span className="text-white">Integrity in Every Result.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
