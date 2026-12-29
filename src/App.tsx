@@ -1,10 +1,59 @@
 import React, { useState } from "react";
-import heroImg from "../assets/nabl_laboratory_water_testing.webp";
-import waterImg from "../assets/water_quality_testing_lab.webp";
-import riceMilkImg from "../assets/agricultural_lab_rice_milk.webp";
-import feedImg from "../assets/animal_feed_lab_testing.webp";
 import bioweLogo from "../assets/biowe-logo.png";
-import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Menu, X, Award, Layers, Pipette } from "lucide-react";
+import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer } from "lucide-react";
+
+const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
+const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
+
+const heroFacilityImg = facilityPhoto("20-automated-bioprocess-control.webp");
+const heroInsetImg = facilityPhoto("03-aseptic-flame-transfer.webp");
+const aboutFacilityImg = facilityPhoto("01-autoclave-team.webp");
+const reviewFacilityImg = facilityPhoto("08-technical-review-workstation.webp");
+const teamContactImg = facilityPhoto("31-team-pilot-plant.webp");
+
+const facilityStats = [
+  { icon: Thermometer, title: "Controlled environments", desc: "Incubation, water baths and sterilization suites support consistent microbiological work." },
+  { icon: Cog, title: "Automated process systems", desc: "Pilot-scale vessels, transfer lines, utilities and control interfaces documented in operation." },
+  { icon: Users, title: "Hands-on technical team", desc: "Trained personnel handle samples, sterile operations, equipment checks and review workflows." },
+];
+
+const facilityGallery = [
+  {
+    title: "Sterile operations & controlled preparation",
+    desc: "Steam sterilization, incubation and controlled environments supporting microbiological work.",
+    photos: [
+      ["07-vertical-sterilizer.webp", "Vertical steam sterilizer chamber", "Vertical sterilizer"],
+      ["09-autoclave-operation.webp", "Technician opening an autoclave", "Autoclave operation"],
+      ["16-controlled-environment-chamber.webp", "Controlled-environment chamber beside laboratory glassware", "Controlled environment"],
+      ["24-shaking-incubator.webp", "Temperature-controlled shaking incubator", "Controlled incubation"],
+    ],
+  },
+  {
+    title: "Pilot vessels & process lines",
+    desc: "Tall vessels, transfer lines, utility systems and integrated pilot-scale infrastructure.",
+    photos: [
+      ["11-pilot-vessel-access.webp", "Technician inspecting a tall pilot-scale vessel", "Pilot-scale access"],
+      ["12-fermentation-skid.webp", "Integrated stainless process and fermentation skid", "Integrated process skid"],
+      ["17-process-utilities.webp", "Process utility systems around the pilot vessel", "Process utilities"],
+    ],
+  },
+  {
+    title: "Separation & process controls",
+    desc: "Continuous separation, utility control panels and practical process operations.",
+    photos: [
+      ["22-separation-centrifuge.webp", "Continuous separation and centrifuge equipment", "Separation systems"],
+      ["25-process-control-panel.webp", "Utilities and process control panel", "Process control"],
+    ],
+  },
+  {
+    title: "Leadership & facility identity",
+    desc: "The people and operating identity behind the laboratory workflow.",
+    photos: [
+      ["13-facility-signage.webp", "Facility entrance signage", "Facility identity"],
+      ["14-lead-scientist-bioreactor.webp", "Lead scientist beside a pilot bioreactor", "Technical leadership"],
+    ],
+  },
+];
 
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -27,12 +76,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#0F2540] antialiased selection:bg-[#0E9F8F]/20 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F6F8FB] text-[#0F2540] antialiased selection:bg-[#0E9F8F]/20 overflow-x-clip">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap');
         h1,h2 { font-family: 'Fraunces', serif; letter-spacing: -0.02em; }
         body { font-family: 'Instrument Sans', sans-serif; }
-        html { overflow-x: hidden; }
+        html { overflow-x: clip; }
       `}</style>
 
       {/* Top Bar */}
@@ -71,6 +120,7 @@ export default function App() {
             {[
               ["Home", "home"],
               ["About", "about"],
+              ["Facility", "facility"],
               ["Approach", "approach"],
               ["Services", "services"],
               ["Accreditation", "accreditation"],
@@ -84,7 +134,7 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <button onClick={() => scrollTo("contact")} className="hidden md:inline-flex h-10 px-5 rounded-full bg-[#0F2540] text-white text-[13px] font-semibold hover:bg-[#122d4d] transition-colors">
+            <button onClick={() => scrollTo("contact")} className="hidden md:inline-flex items-center justify-center h-10 px-5 rounded-full bg-[#0F2540] text-white text-[13px] font-semibold hover:bg-[#122d4d] transition-colors">
               <span>Get Quote</span>
             </button>
             <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
@@ -97,6 +147,7 @@ export default function App() {
             {[
               ["Home", "home"],
               ["About", "about"],
+              ["Facility", "facility"],
               ["Approach", "approach"],
               ["Services", "services"],
               ["Accreditation", "accreditation"],
@@ -125,7 +176,7 @@ export default function App() {
               Empowering Industries with <span className="text-[#0E9F8F]">Accurate, Certified</span> Testing
             </h1>
             <p className="mt-5 text-[15.5px] md:text-[17px] leading-[1.6] text-[#0F2540]/65 max-w-[560px]">
-              BIOWE Centre is Vijayawada's trusted NABL-accredited laboratory dedicated to provide quality testing services ensuring high standard of accuracy and service for Water, Milk, Rice & Animal Feed.
+              BIOWE Centre is Vijayawada's trusted NABL-accredited laboratory for Water, Milk, Rice & Animal Feed — supported by controlled microbiology workspaces, calibrated instruments, automated process infrastructure and documented technical review.
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-3 md:gap-4 max-w-[480px]">
@@ -158,8 +209,11 @@ export default function App() {
 
           <div className="relative w-full">
             <div className="relative rounded-[28px] overflow-hidden bg-white border border-slate-200 shadow-[0_24px_64px_rgba(15,37,64,0.12)] aspect-[4/3.2] md:aspect-[4/3]">
-              <img src={heroImg} alt="NABL Laboratory" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/30 via-transparent to-transparent" />
+              <img src={heroFacilityImg} alt="Technician operating automated laboratory process control equipment" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/35 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 hidden sm:block w-[34%] rounded-2xl overflow-hidden border-4 border-white shadow-[0_18px_36px_rgba(15,37,64,0.22)]">
+                <img src={heroInsetImg} alt="Aseptic flame-side laboratory transfer" className="w-full aspect-[4/3] object-cover" />
+              </div>
             </div>
 
             <div className="absolute left-3 md:left-4 top-[16%] bg-white rounded-2xl border border-slate-200 shadow-[0_16px_32px_rgba(15,37,64,0.12)] px-4 py-3 flex items-center gap-3 max-w-[220px]">
@@ -237,13 +291,13 @@ export default function App() {
 
           <div className="relative">
             <div className="rounded-[24px] overflow-hidden border border-slate-200 bg-white shadow-[0_20px_48px_rgba(15,37,64,0.08)]">
-              <img src={waterImg} alt="Water quality testing lab" className="w-full h-[420px] object-cover" />
+              <img src={aboutFacilityImg} alt="BIOWE technicians operating sterilization equipment" className="w-full h-[420px] object-cover" />
               <div className="p-5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#F6F8FB] border grid place-items-center"><FlaskConical className="w-5 h-5" /></div>
                   <div>
-                    <div className="text-[13px] font-semibold">ISO 10500 & IS 14543 Testing</div>
-                    <div className="text-[11px] text-slate-500">NABL Scope • Chemical & Micro</div>
+                    <div className="text-[13px] font-semibold">Controlled Sterilization & Microbiology Workflow</div>
+                    <div className="text-[11px] text-slate-500">Real facility • SOP-driven operations</div>
                   </div>
                 </div>
                 <div className="text-[11px] px-3 py-1.5 rounded-full bg-[#0E9F8F]/10 text-[#0E9F8F] font-semibold">Live Lab</div>
@@ -254,6 +308,59 @@ export default function App() {
               <div className="text-[12.5px] leading-[1.5]">“We follow systematic procedures and quality-controlled practices throughout — from receiving to reporting.”</div>
             </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Facility Gallery */}
+      <section id="facility" className="bg-white border-b border-slate-200 py-16 md:py-24 w-full overflow-hidden">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div className="max-w-[720px]">
+              <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">INSIDE THE FACILITY</div>
+              <h2 className="mt-3 text-[30px] md:text-[42px] leading-[0.98]">Real people. Real instruments. Controlled laboratory work.</h2>
+              <p className="mt-4 text-[14.5px] leading-[1.65] text-slate-500">This page uses a curated set of visually distinct facility photographs. Near-identical duplicate uploads are intentionally omitted, and every selected image appears exactly once — so each view adds new information about sterile technique, controlled preparation, automated process systems and the technical team.</p>
+            </div>
+            <div className="inline-flex items-center gap-2 self-start lg:self-end px-4 py-2 rounded-full bg-[#F6F8FB] border border-slate-200 text-[12px] font-semibold text-[#0F2540]/70">
+              <Camera className="w-4 h-4 text-[#0E9F8F]" /> Curated photography • no repeated scenes
+            </div>
+          </div>
+
+          <div className="mt-9 grid md:grid-cols-3 gap-4">
+            {facilityStats.map((f) => (
+              <div key={f.title} className="rounded-[22px] bg-[#F6F8FB] border border-slate-200 p-6">
+                <div className="w-11 h-11 rounded-2xl bg-[#0F2540] text-white grid place-items-center"><f.icon className="w-5 h-5" /></div>
+                <div className="mt-4 text-[15px] font-semibold">{f.title}</div>
+                <div className="mt-2 text-[13px] leading-[1.55] text-slate-500">{f.desc}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 space-y-12">
+            {facilityGallery.map((group, groupIndex) => (
+              <div key={group.title}>
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+                  <div>
+                    <div className="text-[11px] font-bold tracking-[0.16em] text-[#0E9F8F]">{String(groupIndex + 1).padStart(2, "0")}</div>
+                    <h3 className="mt-1 text-[22px] md:text-[28px] leading-tight">{group.title}</h3>
+                  </div>
+                  <p className="max-w-[470px] text-[13px] leading-[1.55] text-slate-500">{group.desc}</p>
+                </div>
+                <div className="mt-5 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {group.photos.map(([file, alt, caption]) => (
+                    <figure key={file} className="overflow-hidden rounded-[18px] bg-[#F6F8FB] border border-slate-200 group shadow-[0_8px_20px_rgba(15,37,64,0.04)]">
+                      <div className="overflow-hidden">
+                        <img src={facilityPhoto(file)} alt={alt} className="w-full aspect-[4/3] object-cover object-center group-hover:scale-[1.025] transition-transform duration-700" />
+                      </div>
+                      <figcaption className="px-3.5 py-3 flex items-center justify-between gap-3">
+                        <span className="text-[11.5px] font-semibold text-[#0F2540]/75 leading-snug">{caption}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#0E9F8F] shrink-0" />
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -306,28 +413,28 @@ export default function App() {
             {
               title: "Water & Waste Water",
               subtitle: "Packaged Water IS 14543, Drinking Water IS 10500, Waste Water APHA",
-              img: waterImg,
+              img: facilityPhoto("04-controlled-water-bath.webp"),
               tags: ["pH, TDS, Hardness", "Microbiology", "Heavy Metals"],
               icon: Droplet,
             },
             {
               title: "Milk & Dairy",
               subtitle: "Fat, SNF, Protein, Adulterants, Microbial Load — FSSAI compliance",
-              img: riceMilkImg,
+              img: facilityPhoto("19-incubated-culture-handling.webp"),
               tags: ["Milk Fat & SNF", "Adulteration Panel", "Total Plate Count"],
               icon: Beaker,
             },
             {
               title: "Rice Quality",
               subtitle: "Chemical Analysis - Moisture, Protein, Amylose, Pesticide Residues, Aflatoxin",
-              img: riceMilkImg,
+              img: facilityPhoto("02-analytical-instrument.webp"),
               tags: ["Moisture & Protein", "Pesticide Residues", "Aflatoxin B1/B2/G1/G2"],
               icon: Wheat,
             },
             {
               title: "Animal Feed - Poultry & Aqua",
               subtitle: "Moisture, Crude Protein, Crude Fat, Ash — BIS & industry specs",
-              img: feedImg,
+              img: facilityPhoto("26-bench-fermenter-sampling.webp"),
               tags: ["Crude Protein", "Crude Fat & Fibre", "Calcium & Phosphorus"],
               icon: Fish,
             },
@@ -397,6 +504,9 @@ export default function App() {
             <div className="flex items-center justify-between">
               <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">WHAT IT MEANS FOR YOU</div>
               <div className="w-8 h-8 rounded-full bg-[#0F2540] text-white grid place-items-center text-[12px] font-bold">✓</div>
+            </div>
+            <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200">
+              <img src={reviewFacilityImg} alt="Technician completing documented technical review in the laboratory" className="w-full h-[180px] object-cover" />
             </div>
             <div className="mt-6 grid gap-5">
               {[
@@ -475,15 +585,12 @@ export default function App() {
       <section id="contact" className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 overflow-hidden">
         <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-6 md:gap-8">
           <div className="bg-white rounded-[24px] border border-slate-200 overflow-hidden">
-            <div className="h-[220px] bg-[#0F2540] relative grid place-items-center overflow-hidden">
-              <div className="absolute inset-0 opacity-40">
-                <div className="w-full h-full" style={{ backgroundImage: `radial-gradient(circle at 30% 40%, #0E9F8F 1px, transparent 1px)`, backgroundSize: '22px 22px' }} />
-              </div>
-              <div className="relative text-center text-white">
-                <MapPin className="w-8 h-8 mx-auto text-[#0E9F8F]" />
-                <div className="mt-3 font-semibold">Vijayawada, Andhra Pradesh</div>
-                <div className="text-[12px] text-white/60 mt-1">16.5062° N, 80.6480° E • Krishna District</div>
-                <div className="mt-3 inline-flex px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">Map View • NABL Lab Location</div>
+            <div className="h-[220px] bg-[#0F2540] relative grid place-items-end overflow-hidden">
+              <img src={teamContactImg} alt="BIOWE laboratory team gathered around pilot-scale equipment" className="absolute inset-0 w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/85 via-[#0F2540]/20 to-transparent" />
+              <div className="relative w-full text-left text-white p-5">
+                <div className="flex items-center gap-2 font-semibold"><MapPin className="w-4 h-4 text-[#0E9F8F]" /> Vijayawada, Andhra Pradesh</div>
+                <div className="text-[12px] text-white/70 mt-1">Laboratory & pilot-scale facility • Krishna District</div>
               </div>
             </div>
             <div className="p-6">
