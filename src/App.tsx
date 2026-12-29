@@ -64,9 +64,16 @@ export default function App() {
   const scrollTo = (id: string) => {
     setActiveSection(id);
     setNavTick((t) => t + 1);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     setMobileOpen(false);
+    const scrollToSection = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    if (mobileOpen) {
+      window.setTimeout(scrollToSection, 50);
+    } else {
+      scrollToSection();
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
