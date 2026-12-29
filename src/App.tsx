@@ -223,14 +223,6 @@ export default function App() {
               </div>
             </div>
 
-            <div className="absolute left-3 md:left-4 top-[16%] bg-white rounded-2xl border border-slate-200 shadow-[0_16px_32px_rgba(15,37,64,0.12)] px-4 py-3 flex items-center gap-3 max-w-[220px]">
-              <div className="w-10 h-10 rounded-xl bg-[#0E9F8F]/10 grid place-items-center"><ShieldCheck className="w-5 h-5 text-[#0E9F8F]" /></div>
-              <div>
-                <div className="text-[12px] font-bold">Traceability Assured</div>
-                <div className="text-[11px] text-slate-500">LIMS • Calibrated Equipment</div>
-              </div>
-            </div>
-
             <div className="absolute right-3 md:right-4 bottom-[16%] bg-[#0F2540] text-white rounded-2xl shadow-[0_16px_32px_rgba(15,37,64,0.2)] px-5 py-4">
               <div className="text-[11px] opacity-60 tracking-wide font-semibold">ACCREDITATION</div>
               <div className="text-[14px] font-bold mt-1">ISO 17025:2017</div>
