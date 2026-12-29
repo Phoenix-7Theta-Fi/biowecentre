@@ -175,7 +175,7 @@ export default function App() {
       <section id="home" className="max-w-[1280px] mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-16 md:pb-24 overflow-hidden">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-[11px] font-semibold tracking-wide">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0F2540] border border-[#0F2540] shadow-sm text-white text-[11px] font-semibold tracking-wide">
               <Award className="w-3.5 h-3.5 text-[#0E9F8F]" />
               NABL ACCREDITED LABORATORY — ISO/IEC 17025:2017
             </div>
