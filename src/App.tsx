@@ -222,12 +222,6 @@ export default function App() {
                 <img src={heroInsetImg} alt="Aseptic flame-side laboratory transfer" className="w-full aspect-[4/3] object-cover" />
               </div>
             </div>
-
-            <div className="absolute right-3 md:right-4 bottom-[16%] bg-[#0F2540] text-white rounded-2xl shadow-[0_16px_32px_rgba(15,37,64,0.2)] px-5 py-4">
-              <div className="text-[11px] opacity-60 tracking-wide font-semibold">ACCREDITATION</div>
-              <div className="text-[14px] font-bold mt-1">ISO 17025:2017</div>
-              <div className="text-[11px] opacity-70 mt-1">NABL Certified • TC-XXXX</div>
-            </div>
           </div>
         </div>
       </section>
