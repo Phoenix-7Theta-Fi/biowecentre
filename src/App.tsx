@@ -117,7 +117,7 @@ export default function App() {
             <img src={bioweLogo} alt="BIOWE" className="h-8 md:h-9 w-auto" />
             <div className="leading-none">
               <div className="flex items-baseline gap-1">
-                <span className="font-light text-[16px] md:text-[18px] tracking-[0.15em] text-[#0F2540]/70">CENTRE</span>
+                <span className="font-light text-[16px] md:text-[18px] tracking-[0.15em] text-[#0F2540]/70">CENTRA</span>
               </div>
               <div className="text-[9px] tracking-[0.2em] text-[#0E9F8F] font-semibold mt-0.5">PRECISION • INTEGRITY</div>
             </div>
@@ -183,7 +183,7 @@ export default function App() {
               Empowering Industries with <span className="text-[#0E9F8F]">Accurate, Certified</span> Testing
             </h1>
             <p className="mt-5 text-[15.5px] md:text-[17px] leading-[1.6] text-[#0F2540]/65 max-w-[560px]">
-              BIOWE Centre is Vijayawada's trusted NABL-accredited laboratory for Water, Milk, Rice & Animal Feed — supported by controlled microbiology workspaces, calibrated instruments, automated process infrastructure and documented technical review.
+              BIOWE Centra is Vijayawada's trusted NABL-accredited laboratory for Water, Milk, Rice & Animal Feed — supported by controlled microbiology workspaces, calibrated instruments, automated process infrastructure and documented technical review.
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-3 md:gap-4 max-w-[480px]">
@@ -270,7 +270,7 @@ export default function App() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-24 overflow-hidden">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
           <div>
-            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">ABOUT BIOWE CENTRE • VIJAYAWADA</div>
+            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">ABOUT BIOWE CENTRA • VIJAYAWADA</div>
             <h2 className="mt-4 text-[28px] md:text-[40px] leading-[1.05]">With state-of-the-art equipment, standardized procedures, and a team of qualified experts.</h2>
             <p className="mt-5 text-[15px] leading-[1.7] text-[#0F2540]/65">
               We provide dependable results that help industries maintain regulatory compliance and product excellence. Located in Vijayawada, Andhra Pradesh — the rice bowl and aquaculture hub of India — we understand local industry needs with global standards.
@@ -569,7 +569,7 @@ export default function App() {
       <section className="bg-white border-y border-slate-200 py-16 md:py-20 w-full overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8">
           <div className="max-w-[720px] mx-auto text-center">
-            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">WHY CHOOSE BIOWE CENTRE</div>
+            <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">WHY CHOOSE BIOWE CENTRA</div>
             <h2 className="mt-3 text-[28px] md:text-[38px] leading-[1.05]">Accuracy, Speed & Compliance — in one trusted partner</h2>
           </div>
           <div className="mt-10 grid md:grid-cols-3 gap-5">
@@ -601,7 +601,7 @@ export default function App() {
               </div>
             </div>
             <div className="p-6">
-              <div className="text-[13px] font-semibold">BIOWE Centre — NABL Accredited Lab</div>
+              <div className="text-[13px] font-semibold">BIOWE Centra — NABL Accredited Lab</div>
               <div className="mt-3 space-y-3 text-[13px] text-slate-600">
                 <div className="flex gap-2.5"><MapPin className="w-4 h-4 shrink-0 mt-0.5" /> <span>Plot No. XX, Auto Nagar / Industrial Area, Vijayawada - 520007, Andhra Pradesh, India</span></div>
                 <div className="flex gap-2.5"><Phone className="w-4 h-4 shrink-0 mt-0.5" /> +91 9XXXX XXXXX, +91 9XXXX XXXXX</div>
@@ -664,7 +664,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <img src={bioweLogo} alt="BIOWE" className="h-8 w-auto" />
             <div>
-              <div className="text-white font-semibold text-[13px] tracking-wide">BIOWE CENTRE © 2026 • NABL Accredited • Vijayawada, Andhra Pradesh</div>
+              <div className="text-white font-semibold text-[13px] tracking-wide">BIOWE CENTRA © 2026 • NABL Accredited • Vijayawada, Andhra Pradesh</div>
               <div className="text-[11px] mt-0.5">ISO/IEC 17025:2017 • Chemical & Biological Testing • Traceable • Impartial • Confidential</div>
             </div>
           </div>
