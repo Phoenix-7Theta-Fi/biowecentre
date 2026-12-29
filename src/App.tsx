@@ -150,7 +150,7 @@ export default function App() {
           </div>
         </div>
         {mobileOpen && (
-          <div className="lg:hidden border-t bg-white px-5 py-6 space-y-1">
+          <div className="lg:hidden border-t bg-white px-5 py-6 space-y-1 max-h-[calc(100dvh_-_72px)] overflow-y-auto">
             {[
               ["Home", "home"],
               ["About", "about"],
