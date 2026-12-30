@@ -39,7 +39,7 @@ const facilityGallery = [
     title: "Pilot vessels & process lines",
     desc: "Tall vessels, transfer lines, utility systems and integrated pilot-scale infrastructure.",
     photos: [
-      ["11-pilot-vessel-access.webp", "Technician inspecting a tall pilot-scale vessel", "Pilot-scale access"],
+      ["44-sample-preparation.webp", "Technicians preparing laboratory samples at an analytical bench", "Sample Preparation"],
       ["12-fermentation-skid.webp", "Integrated stainless process and fermentation skid", "Integrated process skid"],
       ["17-process-utilities.webp", "Process utility systems around the pilot vessel", "Process utilities"],
     ],
