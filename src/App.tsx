@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import bioweLogo from "../assets/biowe-logo.png";
-import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer } from "lucide-react";
+import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight } from "lucide-react";
 
 const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
@@ -66,6 +66,12 @@ export default function App() {
   const [form, setForm] = useState({ name: "", company: "", sample: "Water", message: "" });
   const [activeSection, setActiveSection] = useState("home");
   const [navTick, setNavTick] = useState(0);
+  const aboutPhotosRef = useRef<HTMLDivElement>(null);
+
+  const scrollAboutPhotos = (direction: number) => {
+    const strip = aboutPhotosRef.current;
+    if (strip) strip.scrollBy({ left: direction * strip.clientWidth * 0.82, behavior: "smooth" });
+  };
 
   const scrollTo = (id: string) => {
     setActiveSection(id);
@@ -287,10 +293,18 @@ export default function App() {
 
           <div className="relative">
             <div className="rounded-[24px] overflow-hidden border border-slate-200 bg-white shadow-[0_20px_48px_rgba(15,37,64,0.08)]">
-              <div tabIndex={0} aria-label="Scrollable laboratory photos" className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
-                {aboutFacilityImages.map((image) => (
-                  <img key={image.src} src={image.src} alt={image.alt} className="w-[82%] h-[420px] object-cover shrink-0 snap-center" />
-                ))}
+              <div className="relative">
+                <div ref={aboutPhotosRef} tabIndex={0} aria-label="Scrollable laboratory photos" className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+                  {aboutFacilityImages.map((image) => (
+                    <img key={image.src} src={image.src} alt={image.alt} className="w-[82%] h-[420px] object-cover shrink-0 snap-center" />
+                  ))}
+                </div>
+                <button type="button" aria-label="Previous laboratory photo" onClick={() => scrollAboutPhotos(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border border-slate-200 shadow-lg grid place-items-center text-[#0F2540] hover:bg-white transition-colors">
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button type="button" aria-label="Next laboratory photo" onClick={() => scrollAboutPhotos(1)} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border border-slate-200 shadow-lg grid place-items-center text-[#0F2540] hover:bg-white transition-colors">
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
               <div className="p-5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
