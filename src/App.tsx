@@ -5,7 +5,7 @@ import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCh
 const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
 
-const heroFacilityImg = facilityPhoto("33-precision-balance.webp");
+const heroFacilityImg = facilityPhoto("34-laboratory-team-workstations.webp");
 const aboutFacilityImg = facilityPhoto("01-autoclave-team.webp");
 const reviewFacilityImg = facilityPhoto("08-technical-review-workstation.webp");
 const teamContactImg = facilityPhoto("31-team-pilot-plant.webp");
@@ -215,7 +215,7 @@ export default function App() {
 
           <div className="relative w-full">
             <div className="relative rounded-[28px] overflow-hidden bg-white border border-slate-200 shadow-[0_24px_64px_rgba(15,37,64,0.12)] aspect-[4/3.2] md:aspect-[4/3]">
-              <img src={heroFacilityImg} alt="Laboratory technician preparing a sample beside a precision balance" className="w-full h-full object-cover" />
+              <img src={heroFacilityImg} alt="Laboratory team working at blue analytical workstations" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/35 via-transparent to-transparent" />
             </div>
           </div>
