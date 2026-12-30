@@ -6,7 +6,7 @@ const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eag
 const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
 
 const heroFacilityImg = facilityPhoto("34-laboratory-team-workstations.webp");
-const aboutFacilityImg = facilityPhoto("01-autoclave-team.webp");
+const aboutFacilityImg = facilityPhoto("35-laminar-flow-aseptic-work.webp");
 const reviewFacilityImg = facilityPhoto("08-technical-review-workstation.webp");
 const teamContactImg = facilityPhoto("31-team-pilot-plant.webp");
 
