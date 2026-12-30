@@ -22,7 +22,7 @@ const facilityGallery = [
     desc: "Steam sterilization, incubation and controlled environments supporting microbiological work.",
     photos: [
       ["36-autoclave-sterilization-operation.webp", "Technician operating an autoclave sterilizer", "Autoclave sterilization"],
-      ["09-autoclave-operation.webp", "Technician opening an autoclave", "Autoclave operation"],
+      ["37-precision-balance-sample-weighing.webp", "Technician weighing a sample on a precision balance", "Precision weighing"],
       ["16-controlled-environment-chamber.webp", "Controlled-environment chamber beside laboratory glassware", "Controlled environment"],
       ["24-shaking-incubator.webp", "Temperature-controlled shaking incubator", "Controlled incubation"],
     ],
