@@ -7,6 +7,13 @@ const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility
 
 const heroFacilityImg = facilityPhoto("34-laboratory-team-workstations.webp");
 const aboutFacilityImg = facilityPhoto("35-laminar-flow-aseptic-work.webp");
+const titrationAnalysisImg = facilityPhoto("40-titration-analysis.webp");
+const reagentPreparationImg = facilityPhoto("41-reagent-sample-preparation.webp");
+const aboutFacilityImages = [
+  { src: aboutFacilityImg, alt: "Technician performing aseptic work in a laminar-flow cabinet" },
+  { src: titrationAnalysisImg, alt: "Technician performing titration analysis at a laboratory bench" },
+  { src: reagentPreparationImg, alt: "Technician preparing reagents and samples behind laboratory glassware" },
+];
 const reviewFacilityImg = facilityPhoto("08-technical-review-workstation.webp");
 const teamContactImg = facilityPhoto("31-team-pilot-plant.webp");
 
@@ -280,7 +287,11 @@ export default function App() {
 
           <div className="relative">
             <div className="rounded-[24px] overflow-hidden border border-slate-200 bg-white shadow-[0_20px_48px_rgba(15,37,64,0.08)]">
-              <img src={aboutFacilityImg} alt="BIOWE technicians operating sterilization equipment" className="w-full h-[420px] object-cover" />
+              <div className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+                {aboutFacilityImages.map((image) => (
+                  <img key={image.src} src={image.src} alt={image.alt} className="w-[82%] h-[420px] object-cover shrink-0 snap-center" />
+                ))}
+              </div>
               <div className="p-5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#F6F8FB] border grid place-items-center"><FlaskConical className="w-5 h-5" /></div>
