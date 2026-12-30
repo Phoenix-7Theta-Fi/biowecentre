@@ -226,7 +226,7 @@ export default function App() {
       <section className="bg-[#0F2540] border-y border-[#0F2540] w-full overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-7 md:py-9 flex flex-col md:flex-row items-center justify-between gap-6">
           <p className="text-[13px] md:text-[14px] font-medium text-white/70 text-center md:text-left max-w-[420px]">
-            Building Trust in Testing, Calibration & Medical Laboratory Results Across India and the World
+            Building Trust in Testing, Calibration & Laboratory Results Across India and the World
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {[
