@@ -23,7 +23,7 @@ const facilityGallery = [
     photos: [
       ["36-autoclave-sterilization-operation.webp", "Technician operating an autoclave sterilizer", "Autoclave sterilization"],
       ["37-precision-balance-sample-weighing.webp", "Technician weighing a sample on a precision balance", "Precision weighing"],
-      ["16-controlled-environment-chamber.webp", "Controlled-environment chamber beside laboratory glassware", "Controlled environment"],
+      ["38-biosafety-cabinet-aseptic-transfer.webp", "Technician performing aseptic transfer inside a biosafety cabinet", "Biosafety cabinet"],
       ["24-shaking-incubator.webp", "Temperature-controlled shaking incubator", "Controlled incubation"],
     ],
   },
