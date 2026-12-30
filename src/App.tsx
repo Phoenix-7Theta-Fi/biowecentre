@@ -31,7 +31,7 @@ const facilityGallery = [
       ["36-autoclave-sterilization-operation.webp", "Technician operating an autoclave sterilizer", "Autoclave sterilization"],
       ["37-precision-balance-sample-weighing.webp", "Technician weighing a sample on a precision balance", "Precision weighing"],
       ["39-flame-aseptic-transfer-closeup.webp", "Close-up of flame-based aseptic transfer inside a biosafety cabinet", "Aseptic transfer"],
-      ["42-incubator-culture-plates.webp", "Culture plates inside a temperature-controlled incubator", "Controlled incubation"],
+      ["42-incubator-culture-plates.webp", "Culture plates inside a temperature-controlled incubator", "Controlled incubation", "contain"],
     ],
   },
   {
@@ -361,10 +361,10 @@ export default function App() {
                   <p className="max-w-[470px] text-[13px] leading-[1.55] text-slate-500">{group.desc}</p>
                 </div>
                 <div className="mt-5 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-                  {group.photos.map(([file, alt, caption]) => (
+                  {group.photos.map(([file, alt, caption, fit]) => (
                     <figure key={file} className="overflow-hidden rounded-[18px] bg-[#F6F8FB] border border-slate-200 group shadow-[0_8px_20px_rgba(15,37,64,0.04)]">
                       <div className="overflow-hidden">
-                        <img src={facilityPhoto(file)} alt={alt} className="w-full aspect-[4/3] object-cover object-center group-hover:scale-[1.025] transition-transform duration-700" />
+                        <img src={facilityPhoto(file)} alt={alt} className={`w-full aspect-[4/3] ${fit === "contain" ? "object-contain" : "object-cover"} object-center group-hover:scale-[1.025] transition-transform duration-700`} />
                       </div>
                       <figcaption className="px-3.5 py-3 flex items-center justify-between gap-3">
                         <span className="text-[11.5px] font-semibold text-[#0F2540]/75 leading-snug">{caption}</span>
