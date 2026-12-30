@@ -287,7 +287,7 @@ export default function App() {
 
           <div className="relative">
             <div className="rounded-[24px] overflow-hidden border border-slate-200 bg-white shadow-[0_20px_48px_rgba(15,37,64,0.08)]">
-              <div className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
+              <div tabIndex={0} aria-label="Scrollable laboratory photos" className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
                 {aboutFacilityImages.map((image) => (
                   <img key={image.src} src={image.src} alt={image.alt} className="w-[82%] h-[420px] object-cover shrink-0 snap-center" />
                 ))}
