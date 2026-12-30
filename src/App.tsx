@@ -70,7 +70,7 @@ export default function App() {
 
   const scrollAboutPhotos = (direction: number) => {
     const strip = aboutPhotosRef.current;
-    if (strip) strip.scrollBy({ left: direction * strip.clientWidth * 0.82, behavior: "smooth" });
+    if (strip) strip.scrollBy({ left: direction * strip.clientWidth, behavior: "smooth" });
   };
 
   const scrollTo = (id: string) => {
@@ -296,7 +296,7 @@ export default function App() {
               <div className="relative">
                 <div ref={aboutPhotosRef} tabIndex={0} aria-label="Scrollable laboratory photos" className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth">
                   {aboutFacilityImages.map((image) => (
-                    <img key={image.src} src={image.src} alt={image.alt} className="w-[82%] h-[420px] object-cover shrink-0 snap-center" />
+                    <img key={image.src} src={image.src} alt={image.alt} className="w-full h-[420px] object-cover shrink-0 snap-center" />
                   ))}
                 </div>
                 <button type="button" aria-label="Previous laboratory photo" onClick={() => scrollAboutPhotos(-1)} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 border border-slate-200 shadow-lg grid place-items-center text-[#0F2540] hover:bg-white transition-colors">
