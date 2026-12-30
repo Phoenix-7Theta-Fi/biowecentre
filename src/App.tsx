@@ -214,7 +214,7 @@ export default function App() {
           </div>
 
           <div className="relative w-full">
-            <div className="relative rounded-[28px] overflow-hidden bg-white border border-slate-200 shadow-[0_24px_64px_rgba(15,37,64,0.12)] aspect-[4/3.2] md:aspect-[4/3]">
+            <div className="relative rounded-[28px] overflow-hidden bg-white border border-slate-200 shadow-[0_24px_64px_rgba(15,37,64,0.12)] aspect-[16/9]">
               <img src={heroFacilityImg} alt="Laboratory team working at blue analytical workstations" className="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/35 via-transparent to-transparent" />
             </div>
