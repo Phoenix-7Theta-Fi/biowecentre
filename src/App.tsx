@@ -36,7 +36,7 @@ const facilityGallery = [
     ],
   },
   {
-    title: "Chemical Operations",
+    title: "Chemical Laboratory",
     desc: "Bench-scale preparation, titration, analysis and controlled chemical workflow.",
     photos: [
       ["44-sample-preparation.webp", "Technicians preparing laboratory samples at an analytical bench", "Sample Preparation"],
