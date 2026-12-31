@@ -17,6 +17,14 @@ const aboutFacilityImages = [
 const reviewFacilityImg = facilityPhoto("08-technical-review-workstation.webp");
 const teamContactImg = facilityPhoto("47-facility-exterior.webp");
 
+const defaultWaterQuantities = {
+  "Packaged Drinking Water": 1,
+  "Ground Water": 1,
+  "Surface Water": 1,
+  "Waste Water": 1,
+  "Water for Processing Industries": 1,
+};
+
 const facilityStats = [
   { icon: Thermometer, title: "Controlled environments", desc: "Incubation, water baths and sterilization suites support consistent microbiological work." },
   { icon: Cog, title: "Automated process systems", desc: "Pilot-scale vessels, transfer lines, utilities and control interfaces documented in operation." },
@@ -66,13 +74,7 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [form, setForm] = useState({ name: "", company: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
   const [waterOpen, setWaterOpen] = useState(true);
-  const [waterQuantities, setWaterQuantities] = useState<Record<string, number>>({
-    "Packaged Drinking Water": 1,
-    "Ground Water": 1,
-    "Surface Water": 1,
-    "Waste Water": 1,
-    "Water for Processing Industries": 1,
-  });
+  const [waterQuantities, setWaterQuantities] = useState<Record<string, number>>(defaultWaterQuantities);
   const [activeSection, setActiveSection] = useState("home");
   const [navTick, setNavTick] = useState(0);
   const aboutPhotosRef = useRef<HTMLDivElement>(null);
@@ -102,6 +104,7 @@ export default function App() {
     alert("Thank you! Our team will contact you within 24h");
     setForm({ name: "", company: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
     setWaterOpen(true);
+    setWaterQuantities(defaultWaterQuantities);
   };
 
   return (
