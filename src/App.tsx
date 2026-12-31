@@ -611,7 +611,7 @@ export default function App() {
               <div className="text-[13px] font-semibold">BIOWE Centra — NABL Accredited Lab</div>
               <div className="mt-3 space-y-3 text-[13px] text-slate-600">
                 <div className="flex gap-2.5"><MapPin className="w-4 h-4 shrink-0 mt-0.5" /> <span>Plot No. XX, Auto Nagar / Industrial Area, Vijayawada - 520007, Andhra Pradesh, India</span></div>
-                <div className="flex gap-2.5"><Phone className="w-4 h-4 shrink-0 mt-0.5" /> +91 9XXXX XXXXX, +91 9XXXX XXXXX</div>
+                <div className="flex gap-2.5"><Phone className="w-4 h-4 shrink-0 mt-0.5" /> +919505751555, +919640901555</div>
                 <div className="flex gap-2.5"><Mail className="w-4 h-4 shrink-0 mt-0.5" /> info@biowecentre.com • reports@biowecentre.com</div>
               </div>
               <div className="mt-5 flex gap-2">
