@@ -128,7 +128,7 @@ export default function App() {
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <img src={bioweLogo} alt="BIOWE LABS" className="h-6 md:h-8 w-auto" />
-            <div className="leading-none">
+            <div className="leading-none hidden xl:block">
               <div className="flex items-baseline gap-1">
                 <span className="font-light text-[16px] md:text-[18px] tracking-[0.15em] text-[#0F2540]/70">CENTRA</span>
               </div>
@@ -154,7 +154,7 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <button onClick={() => scrollTo("contact")} className="hidden md:inline-flex items-center justify-center h-10 px-5 rounded-full bg-[#0F2540] text-white text-[13px] font-semibold hover:bg-[#122d4d] transition-colors">
+            <button onClick={() => scrollTo("contact")} className="hidden xl:inline-flex items-center justify-center h-10 px-5 rounded-full bg-[#0F2540] text-white text-[13px] font-semibold hover:bg-[#122d4d] transition-colors">
               <span>Get Quote</span>
             </button>
             <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
@@ -668,8 +668,8 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-[#0F2540] text-white/70 border-t border-white/10 w-full overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img src={bioweLogo} alt="BIOWE LABS" className="h-8 w-auto" />
+          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+            <img src={bioweLogo} alt="BIOWE LABS" className="h-7 md:h-8 w-auto" />
             <div>
               <div className="text-white font-semibold text-[13px] tracking-wide">BIOWE CENTRA © 2026 • NABL Accredited • Vijayawada, Andhra Pradesh</div>
               <div className="text-[11px] mt-0.5">ISO/IEC 17025:2017 • Chemical & Biological Testing • Traceable • Impartial • Confidential</div>
