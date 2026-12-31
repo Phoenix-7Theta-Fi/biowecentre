@@ -40,7 +40,7 @@ const facilityGallery = [
     desc: "Tall vessels, transfer lines, utility systems and integrated pilot-scale infrastructure.",
     photos: [
       ["44-sample-preparation.webp", "Technicians preparing laboratory samples at an analytical bench", "Sample Preparation"],
-      ["45-thermal-processing-workspace.webp", "Technicians working around thermal processing equipment", "Thermal processing"],
+      ["45-thermal-processing-workspace.webp", "Technicians working around analytical processing equipment", "Analysis"],
       ["17-process-utilities.webp", "Process utility systems around the pilot vessel", "Process utilities"],
     ],
   },
