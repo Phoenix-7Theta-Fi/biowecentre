@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import bioweLogo from "../assets/biowe-labs-logo.png";
-import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Globe, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
+import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Globe, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 
 const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
@@ -66,6 +66,13 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [form, setForm] = useState({ name: "", company: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
   const [waterOpen, setWaterOpen] = useState(true);
+  const [waterQuantities, setWaterQuantities] = useState<Record<string, number>>({
+    "Packaged Drinking Water": 1,
+    "Ground Water": 1,
+    "Surface Water": 1,
+    "Waste Water": 1,
+    "Water for Processing Industries": 1,
+  });
   const [activeSection, setActiveSection] = useState("home");
   const [navTick, setNavTick] = useState(0);
   const aboutPhotosRef = useRef<HTMLDivElement>(null);
@@ -652,16 +659,21 @@ export default function App() {
                       setWaterOpen(s === "Water" ? !waterOpen : false);
                     }} className={`h-10 rounded-full border text-[12px] font-medium transition-colors flex items-center justify-center gap-1 ${form.sample === s ? "bg-[#0F2540] text-white border-[#0F2540]" : "bg-[#F6F8FB] border-slate-200 text-slate-600 hover:bg-white"}`}>
                       <span>{s}</span>
-                      {s === "Water" && <ChevronDown className={`w-3.5 h-3.5 transition-transform ${waterOpen ? "rotate-180" : ""}`} />}
+                      {s === "Water" && <ChevronUp className="w-3.5 h-3.5" />}
                     </button>
                   ))}
                 </div>
                 {form.sample === "Water" && waterOpen && (
                   <div id="water-type-options" className="mt-2 rounded-2xl border border-slate-200 bg-white p-2 grid gap-1.5">
                     {["Packaged Drinking Water", "Ground Water", "Surface Water", "Waste Water", "Water for Processing Industries"].map((waterType) => (
-                      <button key={waterType} type="button" aria-pressed={form.waterType === waterType} onClick={() => setForm({ ...form, waterType })} className={`w-full text-left px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${form.waterType === waterType ? "bg-[#0F2540] text-white" : "bg-[#F6F8FB] text-slate-600 hover:bg-slate-100"}`}>
-                        {waterType}
-                      </button>
+                      <div key={waterType} className="flex items-center gap-2">
+                        <button type="button" aria-pressed={form.waterType === waterType} onClick={() => setForm({ ...form, waterType })} className={`flex-1 text-left px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${form.waterType === waterType ? "bg-[#0F2540] text-white" : "bg-[#F6F8FB] text-slate-600 hover:bg-slate-100"}`}>
+                          {waterType}
+                        </button>
+                        <select aria-label={`${waterType} quantity`} value={waterQuantities[waterType]} onChange={(e) => setWaterQuantities({ ...waterQuantities, [waterType]: Number(e.target.value) })} className="w-[68px] h-10 rounded-xl border border-slate-200 bg-white px-2 text-[13px] text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]">
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
+                        </select>
+                      </div>
                     ))}
                   </div>
                 )}
