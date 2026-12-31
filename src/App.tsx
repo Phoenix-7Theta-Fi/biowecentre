@@ -15,7 +15,7 @@ const aboutFacilityImages = [
   { src: reagentPreparationImg, alt: "Technician preparing reagents and samples behind laboratory glassware" },
 ];
 const reviewFacilityImg = facilityPhoto("08-technical-review-workstation.webp");
-const teamContactImg = facilityPhoto("31-team-pilot-plant.webp");
+const teamContactImg = facilityPhoto("47-facility-exterior.webp");
 
 const facilityStats = [
   { icon: Thermometer, title: "Controlled environments", desc: "Incubation, water baths and sterilization suites support consistent microbiological work." },
@@ -600,7 +600,7 @@ export default function App() {
         <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-6 md:gap-8">
           <div className="bg-white rounded-[24px] border border-slate-200 overflow-hidden">
             <div className="h-[220px] bg-[#0F2540] relative grid place-items-end overflow-hidden">
-              <img src={teamContactImg} alt="BIOWE laboratory team gathered around pilot-scale equipment" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={teamContactImg} alt="BIOWE Centra laboratory facility exterior" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/85 via-[#0F2540]/20 to-transparent" />
               <div className="relative w-full text-left text-white p-5">
                 <div className="flex items-center gap-2 font-semibold"><MapPin className="w-4 h-4 text-[#0E9F8F]" /> Vijayawada, Andhra Pradesh</div>
