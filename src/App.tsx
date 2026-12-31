@@ -671,7 +671,7 @@ export default function App() {
               <div>
                 <label className="text-[11px] font-semibold tracking-wide text-slate-500">SAMPLE TYPE</label>
                 <div className="mt-1.5 grid grid-cols-2 md:grid-cols-4 gap-2">
-                  {["Water", "Milk", "Rice", "Animal Feed"].map((s) => (
+                  {["Water", "Milk", "Rice", "Animal Feed", "Soil", "Edible Oils", "Food & Spices"].map((s) => (
                     <button key={s} type="button" aria-expanded={s === "Water" ? waterOpen : s === "Animal Feed" ? feedOpen : undefined} aria-controls={s === "Water" ? "water-type-options" : s === "Animal Feed" ? "feed-type-options" : undefined} onClick={() => {
                       setForm({ ...form, sample: s });
                       setWaterOpen(s === "Water" ? !waterOpen : false);
