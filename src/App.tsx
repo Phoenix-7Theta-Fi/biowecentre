@@ -352,11 +352,10 @@ export default function App() {
           </div>
 
           <div className="mt-12 space-y-12">
-            {facilityGallery.map((group, groupIndex) => (
+            {facilityGallery.map((group) => (
               <div key={group.title}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-slate-200 pb-4">
                   <div>
-                    <div className="text-[11px] font-bold tracking-[0.16em] text-[#0E9F8F]">{String(groupIndex + 1).padStart(2, "0")}</div>
                     <h3 className="mt-1 text-[22px] md:text-[28px] leading-tight">{group.title}</h3>
                   </div>
                   <p className="max-w-[470px] text-[13px] leading-[1.55] text-slate-500">{group.desc}</p>
