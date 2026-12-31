@@ -127,7 +127,7 @@ export default function App() {
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/60 w-full overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <img src={bioweLogo} alt="BIOWE LABS" className="h-6 md:h-8 w-auto" />
+            <img src={bioweLogo} alt="BIOWE LABS" className="h-6 xl:h-8 w-auto" />
             <div className="leading-none hidden xl:block">
               <div className="flex items-baseline gap-1">
                 <span className="font-light text-[16px] md:text-[18px] tracking-[0.15em] text-[#0F2540]/70">CENTRA</span>
@@ -136,7 +136,7 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-2 text-[13.5px] font-medium" data-nav-tick={navTick} data-active={activeSection}>
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-[12.5px] xl:text-[13.5px] font-medium" data-nav-tick={navTick} data-active={activeSection}>
             {[
               ["Home", "home"],
               ["About", "about"],
@@ -147,14 +147,14 @@ export default function App() {
               ["Industries", "industries"],
               ["Contact", "contact"],
             ].map(([label, id]) => (
-              <button key={id} data-testid={`nav-${id}`} data-active={activeSection===id ? "true" : "false"} onClick={() => scrollTo(id)} className={`px-3.5 py-2 rounded-full transition-colors ${activeSection===id ? "bg-[#0F2540] text-white" : "text-[#0F2540]/70 hover:text-[#0F2540] hover:bg-slate-100"}`}>
+              <button key={id} data-testid={`nav-${id}`} data-active={activeSection===id ? "true" : "false"} onClick={() => scrollTo(id)} className={`px-2.5 xl:px-3.5 py-2 rounded-full transition-colors ${activeSection===id ? "bg-[#0F2540] text-white" : "text-[#0F2540]/70 hover:text-[#0F2540] hover:bg-slate-100"}`}>
                 {label}
               </button>
             ))}
           </nav>
 
           <div className="flex items-center gap-3">
-            <button onClick={() => scrollTo("contact")} className="hidden xl:inline-flex items-center justify-center h-10 px-5 rounded-full bg-[#0F2540] text-white text-[13px] font-semibold hover:bg-[#122d4d] transition-colors">
+            <button onClick={() => scrollTo("contact")} className="hidden md:inline-flex items-center justify-center h-10 px-4 xl:px-5 rounded-full bg-[#0F2540] text-white text-[13px] font-semibold hover:bg-[#122d4d] transition-colors">
               <span>Get Quote</span>
             </button>
             <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
