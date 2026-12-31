@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import bioweLogo from "../assets/biowe-labs-logo.png";
-import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Globe, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Globe, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 
 const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
