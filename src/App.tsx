@@ -25,6 +25,12 @@ const defaultWaterQuantities = {
   "Water for Processing Industries": 1,
 };
 
+const defaultFeedQuantities = {
+  Poultry: 1,
+  Fish: 1,
+  Shrimp: 1,
+};
+
 const facilityStats = [
   { icon: Thermometer, title: "Controlled environments", desc: "Incubation, water baths and sterilization suites support consistent microbiological work." },
   { icon: Cog, title: "Automated process systems", desc: "Pilot-scale vessels, transfer lines, utilities and control interfaces documented in operation." },
@@ -72,9 +78,11 @@ const facilityGallery = [
 
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
+  const [form, setForm] = useState({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", message: "" });
   const [waterOpen, setWaterOpen] = useState(true);
   const [waterQuantities, setWaterQuantities] = useState<Record<string, number | "other">>(defaultWaterQuantities);
+  const [feedOpen, setFeedOpen] = useState(false);
+  const [feedQuantities, setFeedQuantities] = useState<Record<string, number | "other">>(defaultFeedQuantities);
   const [activeSection, setActiveSection] = useState("home");
   const [navTick, setNavTick] = useState(0);
   const aboutPhotosRef = useRef<HTMLDivElement>(null);
@@ -102,9 +110,11 @@ export default function App() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     alert("Thank you! Our team will contact you within 24h");
-    setForm({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
+    setForm({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", message: "" });
     setWaterOpen(true);
     setWaterQuantities(defaultWaterQuantities);
+    setFeedQuantities(defaultFeedQuantities);
+    setFeedOpen(false);
   };
 
   return (
@@ -660,14 +670,15 @@ export default function App() {
 
               <div>
                 <label className="text-[11px] font-semibold tracking-wide text-slate-500">SAMPLE TYPE</label>
-                <div className="mt-1.5 grid grid-cols-3 md:grid-cols-5 gap-2">
-                  {["Water", "Milk", "Rice", "Poultry Feed", "Aqua Feed"].map((s) => (
-                    <button key={s} type="button" aria-expanded={s === "Water" ? waterOpen : undefined} aria-controls={s === "Water" ? "water-type-options" : undefined} onClick={() => {
+                <div className="mt-1.5 grid grid-cols-2 md:grid-cols-4 gap-2">
+                  {["Water", "Milk", "Rice", "Animal Feed"].map((s) => (
+                    <button key={s} type="button" aria-expanded={s === "Water" ? waterOpen : s === "Animal Feed" ? feedOpen : undefined} aria-controls={s === "Water" ? "water-type-options" : s === "Animal Feed" ? "feed-type-options" : undefined} onClick={() => {
                       setForm({ ...form, sample: s });
                       setWaterOpen(s === "Water" ? !waterOpen : false);
+                      setFeedOpen(s === "Animal Feed" ? !feedOpen : false);
                     }} className={`h-10 rounded-full border text-[12px] font-medium transition-colors flex items-center justify-center gap-1 ${form.sample === s ? "bg-[#0F2540] text-white border-[#0F2540]" : "bg-[#F6F8FB] border-slate-200 text-slate-600 hover:bg-white"}`}>
                       <span>{s}</span>
-                      {s === "Water" && <ChevronDown className="w-3.5 h-3.5" />}
+                      {(s === "Water" || s === "Animal Feed") && <ChevronDown className="w-3.5 h-3.5" />}
                     </button>
                   ))}
                 </div>
@@ -679,6 +690,21 @@ export default function App() {
                           {waterType}
                         </button>
                         <select aria-label={`${waterType} quantity`} value={waterQuantities[waterType]} onChange={(e) => setWaterQuantities({ ...waterQuantities, [waterType]: e.target.value === "other" ? "other" : Number(e.target.value) })} className="w-[68px] h-10 rounded-xl border border-slate-200 bg-white px-2 text-[13px] text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]">
+                          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
+                          <option value="other">Others</option>
+                        </select>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {form.sample === "Animal Feed" && feedOpen && (
+                  <div id="feed-type-options" className="mt-2 rounded-2xl border border-slate-200 bg-white p-2 grid gap-1.5">
+                    {["Poultry", "Fish", "Shrimp"].map((feedType) => (
+                      <div key={feedType} className="flex items-center gap-2">
+                        <button type="button" aria-pressed={form.feedType === feedType} onClick={() => setForm({ ...form, feedType })} className={`flex-1 text-left px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${form.feedType === feedType ? "bg-[#0F2540] text-white" : "bg-[#F6F8FB] text-slate-600 hover:bg-slate-100"}`}>
+                          {feedType}
+                        </button>
+                        <select aria-label={`${feedType} quantity`} value={feedQuantities[feedType]} onChange={(e) => setFeedQuantities({ ...feedQuantities, [feedType]: e.target.value === "other" ? "other" : Number(e.target.value) })} className="w-[68px] h-10 rounded-xl border border-slate-200 bg-white px-2 text-[13px] text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]">
                           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
                           <option value="other">Others</option>
                         </select>
