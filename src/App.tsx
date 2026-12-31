@@ -647,7 +647,7 @@ export default function App() {
                 <label className="text-[11px] font-semibold tracking-wide text-slate-500">SAMPLE TYPE</label>
                 <div className="mt-1.5 grid grid-cols-3 md:grid-cols-5 gap-2">
                   {["Water", "Milk", "Rice", "Poultry Feed", "Aqua Feed"].map((s) => (
-                    <button key={s} type="button" onClick={() => {
+                    <button key={s} type="button" aria-expanded={s === "Water" ? waterOpen : undefined} aria-controls={s === "Water" ? "water-type-options" : undefined} onClick={() => {
                       setForm({ ...form, sample: s });
                       setWaterOpen(s === "Water" ? !waterOpen : false);
                     }} className={`h-10 rounded-full border text-[12px] font-medium transition-colors flex items-center justify-center gap-1 ${form.sample === s ? "bg-[#0F2540] text-white border-[#0F2540]" : "bg-[#F6F8FB] border-slate-200 text-slate-600 hover:bg-white"}`}>
@@ -657,9 +657,9 @@ export default function App() {
                   ))}
                 </div>
                 {form.sample === "Water" && waterOpen && (
-                  <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-2 grid gap-1.5">
+                  <div id="water-type-options" className="mt-2 rounded-2xl border border-slate-200 bg-white p-2 grid gap-1.5">
                     {["Packaged Drinking Water", "Ground Water", "Surface Water", "Waste Water", "Water for Processing Industries"].map((waterType) => (
-                      <button key={waterType} type="button" onClick={() => setForm({ ...form, waterType })} className={`w-full text-left px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${form.waterType === waterType ? "bg-[#0F2540] text-white" : "bg-[#F6F8FB] text-slate-600 hover:bg-slate-100"}`}>
+                      <button key={waterType} type="button" aria-pressed={form.waterType === waterType} onClick={() => setForm({ ...form, waterType })} className={`w-full text-left px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${form.waterType === waterType ? "bg-[#0F2540] text-white" : "bg-[#F6F8FB] text-slate-600 hover:bg-slate-100"}`}>
                         {waterType}
                       </button>
                     ))}
