@@ -78,12 +78,13 @@ const facilityGallery = [
 
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", message: "" });
+  const [form, setForm] = useState({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", milkQuantity: 1, message: "" });
   const [waterOpen, setWaterOpen] = useState(true);
   const [waterQuantities, setWaterQuantities] = useState<Record<string, number | "other">>(defaultWaterQuantities);
   const [feedOpen, setFeedOpen] = useState(false);
   const [feedQuantities, setFeedQuantities] = useState<Record<string, number | "other">>(defaultFeedQuantities);
   const [otherOpen, setOtherOpen] = useState(false);
+  const [milkOpen, setMilkOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [navTick, setNavTick] = useState(0);
   const aboutPhotosRef = useRef<HTMLDivElement>(null);
@@ -111,12 +112,13 @@ export default function App() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     alert("Thank you! Our team will contact you within 24h");
-    setForm({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", message: "" });
+    setForm({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", milkQuantity: 1, message: "" });
     setWaterOpen(true);
     setWaterQuantities(defaultWaterQuantities);
     setFeedQuantities(defaultFeedQuantities);
     setFeedOpen(false);
     setOtherOpen(false);
+    setMilkOpen(false);
   };
 
   return (
@@ -674,14 +676,15 @@ export default function App() {
                 <label className="text-[11px] font-semibold tracking-wide text-slate-500">SAMPLE TYPE</label>
                 <div className="mt-1.5 grid grid-cols-2 md:grid-cols-4 gap-2">
                   {["Water", "Milk", "Rice", "Animal Feed", "Soil", "Edible Oils", "Food & Spices", "Others"].map((s) => (
-                    <button key={s} type="button" aria-expanded={s === "Water" ? waterOpen : s === "Animal Feed" ? feedOpen : s === "Others" ? otherOpen : undefined} aria-controls={s === "Water" ? "water-type-options" : s === "Animal Feed" ? "feed-type-options" : s === "Others" ? "other-sample-input" : undefined} onClick={() => {
+                    <button key={s} type="button" aria-expanded={s === "Water" ? waterOpen : s === "Animal Feed" ? feedOpen : s === "Others" ? otherOpen : s === "Milk" ? milkOpen : undefined} aria-controls={s === "Water" ? "water-type-options" : s === "Animal Feed" ? "feed-type-options" : s === "Others" ? "other-sample-input" : s === "Milk" ? "milk-quantity-options" : undefined} onClick={() => {
                       setForm({ ...form, sample: s });
                       setWaterOpen(s === "Water" ? !waterOpen : false);
                       setFeedOpen(s === "Animal Feed" ? !feedOpen : false);
                       setOtherOpen(s === "Others" ? !otherOpen : false);
+                      setMilkOpen(s === "Milk" ? !milkOpen : false);
                     }} className={`h-10 rounded-full border text-[12px] font-medium transition-colors flex items-center justify-center gap-1 ${form.sample === s ? "bg-[#0F2540] text-white border-[#0F2540]" : "bg-[#F6F8FB] border-slate-200 text-slate-600 hover:bg-white"}`}>
                       <span>{s}</span>
-                      {(s === "Water" || s === "Animal Feed" || s === "Others") && <ChevronDown className="w-3.5 h-3.5" />}
+                      {(s === "Water" || s === "Animal Feed" || s === "Others" || s === "Milk") && <ChevronDown className="w-3.5 h-3.5" />}
                     </button>
                   ))}
                 </div>
@@ -698,6 +701,15 @@ export default function App() {
                         </select>
                       </div>
                     ))}
+                  </div>
+                )}
+                {form.sample === "Milk" && milkOpen && (
+                  <div id="milk-quantity-options" className="mt-2 rounded-2xl border border-slate-200 bg-white p-2 flex items-center gap-2">
+                    <div className="flex-1 px-4 py-2.5 text-[13px] font-medium text-slate-600">Milk quantity</div>
+                    <select aria-label="Milk quantity" value={form.milkQuantity} onChange={(e) => setForm({ ...form, milkQuantity: e.target.value === "other" ? "other" : Number(e.target.value) })} className="w-[68px] h-10 rounded-xl border border-slate-200 bg-white px-2 text-[13px] text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]">
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
+                      <option value="other">Others</option>
+                    </select>
                   </div>
                 )}
                 {form.sample === "Others" && otherOpen && (
