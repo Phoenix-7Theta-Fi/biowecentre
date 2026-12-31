@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import bioweLogo from "../assets/biowe-labs-logo.png";
-import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Globe, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
+import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Globe, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight, ChevronDown } from "lucide-react";
 
 const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
@@ -662,7 +662,7 @@ export default function App() {
                       setWaterOpen(s === "Water" ? !waterOpen : false);
                     }} className={`h-10 rounded-full border text-[12px] font-medium transition-colors flex items-center justify-center gap-1 ${form.sample === s ? "bg-[#0F2540] text-white border-[#0F2540]" : "bg-[#F6F8FB] border-slate-200 text-slate-600 hover:bg-white"}`}>
                       <span>{s}</span>
-                      {s === "Water" && <ChevronUp className="w-3.5 h-3.5" />}
+                      {s === "Water" && <ChevronDown className="w-3.5 h-3.5" />}
                     </button>
                   ))}
                 </div>
