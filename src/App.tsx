@@ -45,7 +45,7 @@ const facilityGallery = [
     ],
   },
   {
-    title: "Separation & process controls",
+    title: "Administrative Department",
     desc: "Continuous separation, utility control panels and practical process operations.",
     photos: [
       ["22-separation-centrifuge.webp", "Continuous separation and centrifuge equipment", "Separation systems"],
