@@ -399,8 +399,8 @@ export default function App() {
                 { n: "05", t: "Reporting & Certification", d: "NABL-endorsed test reports", icon: Award },
               ].map((s) => (
                 <div key={s.n} className="relative bg-[#F6F8FB] border border-slate-200 rounded-[20px] p-5">
-                  <div className="w-12 h-12 rounded-2xl bg-white border shadow-sm grid place-items-center relative z-10">
-                    <s.icon className="w-5 h-5 text-[#0F2540]" />
+                  <div className="w-12 h-12 rounded-2xl bg-[#0F2540] border border-[#0F2540] shadow-sm grid place-items-center relative z-10">
+                    <s.icon className="w-5 h-5 text-white" />
                   </div>
                   <div className="mt-4 text-[11px] font-bold tracking-wide text-[#0E9F8F]">{s.n}</div>
                   <div className="mt-1 text-[14px] font-semibold leading-tight">{s.t}</div>
