@@ -46,7 +46,7 @@ const facilityGallery = [
   },
   {
     title: "Administrative Department",
-    desc: "Continuous separation, utility control panels and practical process operations.",
+    desc: "",
     photos: [
       ["22-separation-centrifuge.webp", "Continuous separation and centrifuge equipment", "Separation systems"],
       ["25-process-control-panel.webp", "Utilities and process control panel", "Process control"],
@@ -358,7 +358,7 @@ export default function App() {
                   <div>
                     <h3 className="mt-1 text-[22px] md:text-[28px] leading-tight">{group.title}</h3>
                   </div>
-                  <p className="max-w-[470px] text-[13px] leading-[1.55] text-slate-500">{group.desc}</p>
+                  {group.desc && <p className="max-w-[470px] text-[13px] leading-[1.55] text-slate-500">{group.desc}</p>}
                 </div>
                 <div className="mt-5 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                   {group.photos.map(([file, alt, caption, fit]) => (
