@@ -612,7 +612,7 @@ export default function App() {
               <div className="mt-3 space-y-3 text-[13px] text-slate-600">
                 <div className="flex gap-2.5"><MapPin className="w-4 h-4 shrink-0 mt-0.5" /> <span>#18-331, Beside V-trans, JRD Tata Industrial Estate, 7th Lane, Auto Nagar - Vijayawada, Andhra Pradesh, India - 520007</span></div>
                 <div className="flex gap-2.5"><Phone className="w-4 h-4 shrink-0 mt-0.5" /> +919505751555, +919640901555</div>
-                <div className="flex gap-2.5"><Mail className="w-4 h-4 shrink-0 mt-0.5" /> info@biowecentre.com • reports@biowecentre.com</div>
+                <div className="flex gap-2.5"><Mail className="w-4 h-4 shrink-0 mt-0.5" /> laboratory@bioweworld.com</div>
               </div>
               <div className="mt-5 flex gap-2">
                 <div className="text-[11px] px-3 py-1.5 rounded-full bg-[#F6F8FB] border">Mon - Sat: 9:30AM - 6:30PM</div>
