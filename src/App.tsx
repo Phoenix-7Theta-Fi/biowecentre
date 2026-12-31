@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import bioweLogo from "../assets/biowe-logo.png";
+import bioweLogo from "../assets/biowe-labs-logo.png";
 import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight } from "lucide-react";
 
 const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
@@ -127,7 +127,7 @@ export default function App() {
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/60 w-full overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 h-[72px] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <img src={bioweLogo} alt="BIOWE" className="h-8 md:h-9 w-auto" />
+            <img src={bioweLogo} alt="BIOWE LABS" className="h-6 md:h-8 w-auto" />
             <div className="leading-none">
               <div className="flex items-baseline gap-1">
                 <span className="font-light text-[16px] md:text-[18px] tracking-[0.15em] text-[#0F2540]/70">CENTRA</span>
@@ -670,7 +670,7 @@ export default function App() {
       <footer className="bg-[#0F2540] text-white/70 border-t border-white/10 w-full overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src={bioweLogo} alt="BIOWE" className="h-8 w-auto" />
+            <img src={bioweLogo} alt="BIOWE LABS" className="h-8 w-auto" />
             <div>
               <div className="text-white font-semibold text-[13px] tracking-wide">BIOWE CENTRA © 2026 • NABL Accredited • Vijayawada, Andhra Pradesh</div>
               <div className="text-[11px] mt-0.5">ISO/IEC 17025:2017 • Chemical & Biological Testing • Traceable • Impartial • Confidential</div>
