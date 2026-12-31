@@ -36,8 +36,8 @@ const facilityGallery = [
     ],
   },
   {
-    title: "Pilot vessels & process lines",
-    desc: "Tall vessels, transfer lines, utility systems and integrated pilot-scale infrastructure.",
+    title: "Chemical Operations",
+    desc: "Bench-scale preparation, titration, analysis and controlled chemical workflow.",
     photos: [
       ["44-sample-preparation.webp", "Technicians preparing laboratory samples at an analytical bench", "Sample Preparation"],
       ["45-thermal-processing-workspace.webp", "Technicians working around analytical processing equipment", "Analysis"],
