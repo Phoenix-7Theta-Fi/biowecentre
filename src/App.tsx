@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import bioweLogo from "../assets/biowe-labs-logo.png";
-import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, FlaskConical, Droplet, Wheat, Fish, Beaker, Microscope, ShieldCheck, Clock, FileCheck, MapPin, Mail, Phone, Globe, Menu, X, Award, Layers, Pipette, Camera, Cog, Users, Thermometer, ChevronLeft, ChevronRight } from "lucide-react";
 
 const facilityPhotoModules = import.meta.glob("../assets/facility/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const facilityPhoto = (file: string) => facilityPhotoModules[`../assets/facility/${file}`];
@@ -613,6 +613,7 @@ export default function App() {
                 <div className="flex gap-2.5"><MapPin className="w-4 h-4 shrink-0 mt-0.5" /> <span>#18-331, Beside V-trans, JRD Tata Industrial Estate, 7th Lane, Auto Nagar - Vijayawada, Andhra Pradesh, India - 520007</span></div>
                 <div className="flex gap-2.5"><Phone className="w-4 h-4 shrink-0 mt-0.5" /> +919505751555, +919640901555</div>
                 <div className="flex gap-2.5"><Mail className="w-4 h-4 shrink-0 mt-0.5" /> laboratory@bioweworld.com</div>
+                <div className="flex gap-2.5"><Globe className="w-4 h-4 shrink-0 mt-0.5" /> www.biowelabs.com</div>
               </div>
               <div className="mt-5 flex gap-2">
                 <div className="text-[11px] px-3 py-1.5 rounded-full bg-[#F6F8FB] border">Mon - Sat: 9:30AM - 6:30PM</div>
