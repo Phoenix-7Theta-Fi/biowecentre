@@ -74,7 +74,7 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [form, setForm] = useState({ name: "", company: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
   const [waterOpen, setWaterOpen] = useState(true);
-  const [waterQuantities, setWaterQuantities] = useState<Record<string, number>>(defaultWaterQuantities);
+  const [waterQuantities, setWaterQuantities] = useState<Record<string, number | "other">>(defaultWaterQuantities);
   const [activeSection, setActiveSection] = useState("home");
   const [navTick, setNavTick] = useState(0);
   const aboutPhotosRef = useRef<HTMLDivElement>(null);
@@ -673,8 +673,9 @@ export default function App() {
                         <button type="button" aria-pressed={form.waterType === waterType} onClick={() => setForm({ ...form, waterType })} className={`flex-1 text-left px-4 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${form.waterType === waterType ? "bg-[#0F2540] text-white" : "bg-[#F6F8FB] text-slate-600 hover:bg-slate-100"}`}>
                           {waterType}
                         </button>
-                        <select aria-label={`${waterType} quantity`} value={waterQuantities[waterType]} onChange={(e) => setWaterQuantities({ ...waterQuantities, [waterType]: Number(e.target.value) })} className="w-[68px] h-10 rounded-xl border border-slate-200 bg-white px-2 text-[13px] text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]">
+                        <select aria-label={`${waterType} quantity`} value={waterQuantities[waterType]} onChange={(e) => setWaterQuantities({ ...waterQuantities, [waterType]: e.target.value === "other" ? "other" : Number(e.target.value) })} className="w-[68px] h-10 rounded-xl border border-slate-200 bg-white px-2 text-[13px] text-slate-600 focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]">
                           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
+                          <option value="other">Others</option>
                         </select>
                       </div>
                     ))}
