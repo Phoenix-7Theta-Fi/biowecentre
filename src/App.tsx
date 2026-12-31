@@ -25,7 +25,7 @@ const facilityStats = [
 
 const facilityGallery = [
   {
-    title: "Sterile operations & controlled preparation",
+    title: "Microbiology Operations",
     desc: "Steam sterilization, incubation and controlled environments supporting microbiological work.",
     photos: [
       ["36-autoclave-sterilization-operation.webp", "Technician operating an autoclave sterilizer", "Autoclave sterilization"],
