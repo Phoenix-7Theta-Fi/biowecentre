@@ -684,7 +684,7 @@ export default function App() {
                         }} className="flex-1 px-2 text-[12px] font-medium flex items-center justify-center">
                           Milk
                         </button>
-                        <select aria-label="Milk quantity" value={form.milkQuantity} onChange={(e) => { setForm({ ...form, sample: "Milk", milkQuantity: e.target.value === "other" ? "other" : Number(e.target.value) }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[54px] px-1 text-[12px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
+                        <select aria-label="Milk quantity" value={form.milkQuantity} onClick={() => { setForm({ ...form, sample: "Milk" }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} onChange={(e) => { setForm({ ...form, sample: "Milk", milkQuantity: e.target.value === "other" ? "other" : Number(e.target.value) }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[54px] px-1 text-[12px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
                           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
                           <option value="other">Others</option>
                         </select>
@@ -699,7 +699,7 @@ export default function App() {
                         }} className="flex-1 px-2 text-[12px] font-medium flex items-center justify-center">
                           Rice
                         </button>
-                        <select aria-label="Rice quantity" value={form.riceQuantity} onChange={(e) => { setForm({ ...form, sample: "Rice", riceQuantity: e.target.value === "other" ? "other" : Number(e.target.value) }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[54px] px-1 text-[12px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
+                        <select aria-label="Rice quantity" value={form.riceQuantity} onClick={() => { setForm({ ...form, sample: "Rice" }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} onChange={(e) => { setForm({ ...form, sample: "Rice", riceQuantity: e.target.value === "other" ? "other" : Number(e.target.value) }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[54px] px-1 text-[12px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
                           {Array.from({ length: 20 }, (_, i) => i + 1).map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
                           <option value="other">Others</option>
                         </select>
