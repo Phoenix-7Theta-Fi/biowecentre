@@ -72,7 +72,7 @@ const facilityGallery = [
 
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", company: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
+  const [form, setForm] = useState({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
   const [waterOpen, setWaterOpen] = useState(true);
   const [waterQuantities, setWaterQuantities] = useState<Record<string, number | "other">>(defaultWaterQuantities);
   const [activeSection, setActiveSection] = useState("home");
@@ -102,7 +102,7 @@ export default function App() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     alert("Thank you! Our team will contact you within 24h");
-    setForm({ name: "", company: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
+    setForm({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", message: "" });
     setWaterOpen(true);
     setWaterQuantities(defaultWaterQuantities);
   };
@@ -651,6 +651,11 @@ export default function App() {
                   <label className="text-[11px] font-semibold tracking-wide text-slate-500">COMPANY / MILL / FARM</label>
                   <input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="mt-1.5 w-full h-11 rounded-xl border border-slate-200 px-4 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]" placeholder="Sri Lakshmi Rice Mill" />
                 </div>
+              </div>
+
+              <div>
+                <label className="text-[11px] font-semibold tracking-wide text-slate-500">PLACE</label>
+                <input value={form.place} onChange={(e) => setForm({ ...form, place: e.target.value })} className="mt-1.5 w-full h-11 rounded-xl border border-slate-200 px-4 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0E9F8F]/20 focus:border-[#0E9F8F]" placeholder="Vijayawada" />
               </div>
 
               <div>
