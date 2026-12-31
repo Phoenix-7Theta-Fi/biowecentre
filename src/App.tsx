@@ -41,7 +41,7 @@ const facilityGallery = [
     photos: [
       ["44-sample-preparation.webp", "Technicians preparing laboratory samples at an analytical bench", "Sample Preparation"],
       ["45-thermal-processing-workspace.webp", "Technicians working around analytical processing equipment", "Analysis"],
-      ["17-process-utilities.webp", "Process utility systems around the pilot vessel", "Process utilities"],
+      ["46-titration-and-calculations.webp", "Technician performing titration and laboratory calculations", "Titration and Calculations", "contain"],
     ],
   },
   {
