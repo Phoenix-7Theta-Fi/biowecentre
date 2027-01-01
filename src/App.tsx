@@ -480,7 +480,7 @@ export default function App() {
             {
               title: "Soil",
               subtitle: "Physicochemical and contamination analysis for agricultural and environmental soil",
-              img: facilityPhoto("32-microscope-analysis.webp"),
+              img: facilityPhoto("49-soil-testing-laboratory.webp"),
               tags: ["pH & Conductivity", "Organic Matter", "Heavy Metals", "Chlorides & Sulphates", "N,P,K"],
               icon: Layers,
             },
