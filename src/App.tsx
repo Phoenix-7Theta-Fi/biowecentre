@@ -42,8 +42,8 @@ const facilityGallery = [
     title: "Microbiology Laboratory",
     desc: "Steam sterilization, incubation and controlled environments supporting microbiological work.",
     photos: [
-      ["36-autoclave-sterilization-operation.webp", "Technician operating an autoclave sterilizer", "Autoclave sterilization"],
       ["37-precision-balance-sample-weighing.webp", "Technician weighing a sample on a precision balance", "Precision weighing"],
+      ["36-autoclave-sterilization-operation.webp", "Technician operating an autoclave sterilizer", "Autoclave sterilization"],
       ["39-flame-aseptic-transfer-closeup.webp", "Close-up of flame-based aseptic transfer inside a biosafety cabinet", "Aseptic transfer"],
       ["42-incubator-culture-plates.webp", "Culture plates inside a temperature-controlled incubator", "Controlled incubation", "contain"],
       ["43-colony-counting.webp", "Technician counting microbial colonies on a digital colony counter", "Colony Counting", "contain"],
