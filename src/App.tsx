@@ -481,6 +481,7 @@ export default function App() {
               title: "Soil",
               subtitle: "Physicochemical and contamination analysis for agricultural and environmental soil",
               img: facilityPhoto("49-soil-testing-laboratory.webp"),
+              imgPosition: "center 72%",
               tags: ["pH & Conductivity", "Organic Matter", "Heavy Metals", "Chlorides & Sulphates", "N,P,K"],
               icon: Layers,
             },
@@ -501,7 +502,7 @@ export default function App() {
           ].map((c) => (
             <div key={c.title} className="group bg-white rounded-[24px] border border-slate-200 overflow-hidden shadow-[0_8px_24px_rgba(15,37,64,0.05)] hover:shadow-[0_16px_40px_rgba(15,37,64,0.10)] transition-shadow w-full">
               <div className="relative h-[220px] overflow-hidden">
-                <img src={c.img} alt={c.title} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
+                <img src={c.img} alt={c.title} style={{ objectPosition: c.imgPosition || "center" }} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F2540]/70 via-[#0F2540]/10 to-transparent" />
                 <div className="absolute top-4 left-4 bg-white rounded-full px-3 py-1.5 flex items-center gap-2 text-[11px] font-bold shadow">
                   <c.icon className="w-3.5 h-3.5" /> {c.title.toUpperCase()}
