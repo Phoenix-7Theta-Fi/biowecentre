@@ -55,7 +55,7 @@ const facilityGallery = [
     photos: [
       ["44-sample-preparation.webp", "Technicians preparing laboratory samples at an analytical bench", "Sample Preparation"],
       ["45-thermal-processing-workspace.webp", "Technicians working around analytical processing equipment", "Analysis"],
-      ["48-uv-visual-spectrophotometer.webp", "Technician operating a UV-Visual spectrophotometer", "UV-Visual Spectrophotometer", "contain"],
+      ["48-uv-visual-spectrophotometer.webp", "Technician operating a UV-Vis spectrophotometer", "UV-Vis Spectrophotometer", "contain"],
       ["46-titration-and-calculations.webp", "Technician performing titration and laboratory calculations", "Titration and Calculations", "contain"],
     ],
   },
