@@ -466,7 +466,7 @@ export default function App() {
             {
               title: "Rice Quality",
               subtitle: "Chemical Analysis - Moisture, Protein, Amylose, Pesticide Residues, Aflatoxin",
-              img: facilityPhoto("02-analytical-instrument.webp"),
+              img: facilityPhoto("33-precision-balance.webp"),
               tags: ["Moisture & Protein", "Pesticide Residues", "Aflatoxin B1/B2/G1/G2"],
               icon: Wheat,
             },
@@ -494,7 +494,7 @@ export default function App() {
             {
               title: "Food & Spices",
               subtitle: "Chemical and microbiological testing for food ingredients and spice products",
-              img: facilityPhoto("33-precision-balance.webp"),
+              img: facilityPhoto("02-analytical-instrument.webp"),
               tags: ["Moisture & Ash", "Microbiology", "Contaminants"],
               icon: Wheat,
             },
