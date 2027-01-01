@@ -444,7 +444,7 @@ export default function App() {
             <div className="text-[11px] font-bold tracking-[0.18em] text-[#0E9F8F]">TESTING SCOPE</div>
             <h2 className="mt-3 text-[30px] md:text-[42px] leading-[0.95]">Comprehensive Testing Scope</h2>
           </div>
-          <p className="max-w-[440px] text-[14px] leading-[1.6] text-slate-500">NABL-accredited parameters for water, milk, rice and feed — aligned to IS, APHA, FSSAI and export requirements.</p>
+          <p className="max-w-[440px] text-[14px] leading-[1.6] text-slate-500">NABL-accredited parameters for water, milk, rice, feed, soil, edible oils and food & spices — aligned to IS, APHA, FSSAI and export requirements.</p>
         </div>
 
         <div className="mt-10 grid md:grid-cols-2 gap-5">
@@ -476,6 +476,27 @@ export default function App() {
               img: facilityPhoto("26-bench-fermenter-sampling.webp"),
               tags: ["Crude Protein", "Crude Fat & Fibre", "Calcium & Phosphorus"],
               icon: Fish,
+            },
+            {
+              title: "Soil",
+              subtitle: "Physicochemical and contamination analysis for agricultural and environmental soil",
+              img: facilityPhoto("32-microscope-analysis.webp"),
+              tags: ["pH & Conductivity", "Organic Matter", "Heavy Metals"],
+              icon: Layers,
+            },
+            {
+              title: "Edible Oils",
+              subtitle: "Quality and adulteration testing for refined, cold-pressed and cooking oils",
+              img: facilityPhoto("23-bench-fermentation-system.webp"),
+              tags: ["FFA & Peroxide Value", "Iodine Value", "Adulteration"],
+              icon: FlaskConical,
+            },
+            {
+              title: "Food & Spices",
+              subtitle: "Chemical and microbiological testing for food ingredients and spice products",
+              img: facilityPhoto("33-precision-balance.webp"),
+              tags: ["Moisture & Ash", "Microbiology", "Contaminants"],
+              icon: Wheat,
             },
           ].map((c) => (
             <div key={c.title} className="group bg-white rounded-[24px] border border-slate-200 overflow-hidden shadow-[0_8px_24px_rgba(15,37,64,0.05)] hover:shadow-[0_16px_40px_rgba(15,37,64,0.10)] transition-shadow w-full">
