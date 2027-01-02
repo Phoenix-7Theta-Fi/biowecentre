@@ -489,6 +489,7 @@ export default function App() {
               title: "Edible Oils",
               subtitle: "Quality and adulteration testing for refined, cold-pressed and cooking oils",
               img: facilityPhoto("51-edible-oils-testing.webp"),
+              contentPosition: "bottom-2",
               tags: ["FFA & Peroxide Value", "Iodine Value", "Adulteration"],
               icon: FlaskConical,
             },
@@ -507,7 +508,7 @@ export default function App() {
                 <div className="absolute top-4 left-4 bg-white rounded-full px-3 py-1.5 flex items-center gap-2 text-[11px] font-bold shadow">
                   <c.icon className="w-3.5 h-3.5" /> {c.title.toUpperCase()}
                 </div>
-                <div className="absolute bottom-4 left-4 right-4">
+                <div className={`absolute ${c.contentPosition || "bottom-4"} left-4 right-4`}>
                   <h3 className="text-white text-[20px] font-semibold leading-tight">{c.title}</h3>
                   <p className="text-white/70 text-[12px] mt-1 leading-[1.5]">{c.subtitle}</p>
                 </div>
