@@ -142,8 +142,8 @@ export default function App() {
             <span className="hidden md:inline-flex items-center gap-1"><MapPin className="w-3 h-3" /> Vijayawada, Andhra Pradesh</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden md:flex items-center gap-1.5"><Phone className="w-3 h-3" /> +91 9XXXX XXXXX</span>
-            <span className="flex items-center gap-1.5"><Mail className="w-3 h-3" /> info@biowecentre.com</span>
+            <span className="hidden md:flex items-center gap-1.5"><Phone className="w-3 h-3" /> +919505751555</span>
+            <span className="flex items-center gap-1.5"><Mail className="w-3 h-3" /> laboratory@bioweworld.com</span>
           </div>
         </div>
       </div>
