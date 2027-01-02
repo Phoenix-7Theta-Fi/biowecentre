@@ -1,6 +1,6 @@
-# BIOWE Centre - NABL Accredited Laboratory Website
+# BIOWE Centra - NABL Accredited Laboratory Website
 
-Premium landing page for BIOWE Centre, Vijayawada (ISO/IEC 17025:2017).
+Premium landing page for BIOWE Centra, Vijayawada (ISO/IEC 17025:2017).
 
 ## Structure
 - `index.html` - Vite entry point
@@ -40,4 +40,4 @@ Upload `dist/` folder to any static host (Netlify, Vercel, Hostinger).
 - Update address: search "Plot No." in App.tsx
 - Replace images in `assets/` - keep same filenames
 
-© 2026 BIOWE Centre
+© 2026 BIOWE Centra
