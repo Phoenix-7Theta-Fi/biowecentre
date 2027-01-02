@@ -482,6 +482,7 @@ export default function App() {
               subtitle: "Physicochemical and contamination analysis for agricultural and environmental soil",
               img: facilityPhoto("49-soil-testing-laboratory.webp"),
               imgPosition: "center bottom",
+              contentPosition: "bottom-2",
               tags: ["pH & Conductivity", "Organic Matter", "Heavy Metals", "Chlorides & Sulphates", "N,P,K"],
               icon: Layers,
             },
