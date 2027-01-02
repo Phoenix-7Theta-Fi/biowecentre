@@ -79,7 +79,7 @@ const facilityGallery = [
 
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", milkQuantity: "", riceQuantity: "", message: "" });
+  const [form, setForm] = useState({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", milkQuantity: "", riceQuantity: "", soilQuantity: "", edibleOilsQuantity: "", foodSpicesQuantity: "", message: "" });
   const [waterOpen, setWaterOpen] = useState(true);
   const [waterQuantities, setWaterQuantities] = useState<Record<string, number | "other">>(defaultWaterQuantities);
   const [feedOpen, setFeedOpen] = useState(false);
@@ -112,7 +112,7 @@ export default function App() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     alert("Thank you! Our team will contact you within 24h");
-    setForm({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", milkQuantity: "", riceQuantity: "", message: "" });
+    setForm({ name: "", company: "", place: "", sample: "Water", waterType: "Packaged Drinking Water", feedType: "Poultry", otherSample: "", milkQuantity: "", riceQuantity: "", soilQuantity: "", edibleOilsQuantity: "", foodSpicesQuantity: "", message: "" });
     setWaterOpen(true);
     setWaterQuantities(defaultWaterQuantities);
     setFeedQuantities(defaultFeedQuantities);
@@ -726,6 +726,21 @@ export default function App() {
                         </button>
                         <select aria-label="Rice quantity" value={form.riceQuantity} onChange={(e) => { setForm({ ...form, sample: "Rice", riceQuantity: e.target.value }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[54px] px-1 text-[12px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
                           {<option value="" disabled hidden>Qty</option>}{Array.from({ length: 20 }, (_, i) => i + 1).map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
+                          <option value="other">Others</option>
+                        </select>
+                      </div>
+                    ) : s === "Soil" || s === "Edible Oils" || s === "Food & Spices" ? (
+                      <div key={s} className={`h-10 rounded-full border transition-colors flex items-stretch overflow-hidden ${form.sample === s ? "bg-[#0F2540] text-white border-[#0F2540]" : "bg-[#F6F8FB] border-slate-200 text-slate-600 hover:bg-white"}`}>
+                        <button type="button" onClick={() => {
+                          setForm({ ...form, sample: s });
+                          setWaterOpen(false);
+                          setFeedOpen(false);
+                          setOtherOpen(false);
+                        }} className="flex-1 px-2 text-[12px] font-medium flex items-center justify-center">
+                          {s}
+                        </button>
+                        <select aria-label={`${s} quantity`} value={s === "Soil" ? form.soilQuantity : s === "Edible Oils" ? form.edibleOilsQuantity : form.foodSpicesQuantity} onChange={(e) => { const quantityKey = s === "Soil" ? "soilQuantity" : s === "Edible Oils" ? "edibleOilsQuantity" : "foodSpicesQuantity"; setForm({ ...form, sample: s, [quantityKey]: e.target.value }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[54px] px-1 text-[12px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
+                          {<option value="" disabled hidden>Qty</option>}{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
                           <option value="other">Others</option>
                         </select>
                       </div>
