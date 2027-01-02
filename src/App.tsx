@@ -459,7 +459,7 @@ export default function App() {
             {
               title: "Milk & Dairy",
               subtitle: "Fat, SNF, Protein, Adulterants, Microbial Load — FSSAI compliance",
-              img: facilityPhoto("19-incubated-culture-handling.webp"),
+              img: facilityPhoto("55-milk-testing-laboratory.webp"),
               tags: ["Milk Fat & SNF", "Adulteration Panel", "Total Plate Count"],
               icon: Beaker,
             },
