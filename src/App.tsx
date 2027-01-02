@@ -226,7 +226,7 @@ export default function App() {
               NABL ACCREDITED LABORATORY — ISO/IEC 17025:2017
             </div>
             <h1 className="mt-6 text-[38px] md:text-[56px] leading-[0.95] text-[#0F2540]">
-              Empowering Industries with <span className="text-[#0E9F8F]">Accurate, Certified</span> Testing
+              Quality Testing Laboratory with <span className="text-[#0E9F8F]">Accurate, Certified</span> Testing
             </h1>
             <p className="mt-5 text-[15.5px] md:text-[17px] leading-[1.6] text-[#0F2540]/65 max-w-[560px]">
               BIOWE Centra is Vijayawada's trusted NABL-accredited laboratory for Water, Milk, Rice & Animal Feed, Soil, Edible Oils, Turmeric, Chilly Powder — supported by controlled microbiology workspaces, calibrated instruments, automated process infrastructure and documented technical review.
