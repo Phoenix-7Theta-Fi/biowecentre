@@ -473,7 +473,7 @@ export default function App() {
             {
               title: "Animal Feed - Poultry & Aqua",
               subtitle: "Moisture, Crude Protein, Crude Fat, Ash — BIS & industry specs",
-              img: facilityPhoto("26-bench-fermenter-sampling.webp"),
+              img: facilityPhoto("53-animal-feed-raw-materials.webp"),
               tags: ["Crude Protein", "Crude Fat & Fibre", "Calcium & Phosphorus"],
               icon: Fish,
             },
