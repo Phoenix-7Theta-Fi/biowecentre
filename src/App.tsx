@@ -488,7 +488,7 @@ export default function App() {
             {
               title: "Edible Oils",
               subtitle: "Quality and adulteration testing for refined, cold-pressed and cooking oils",
-              img: facilityPhoto("51-edible-oils-testing.webp"),
+              img: facilityPhoto("23-bench-fermentation-system.webp"),
               contentPosition: "bottom-2",
               tags: ["FFA & Peroxide Value", "Iodine Value", "Adulteration"],
               icon: FlaskConical,
@@ -523,11 +523,13 @@ export default function App() {
         </div>
 
         <div className="mt-6 grid md:grid-cols-2 gap-4">
-          <div className="rounded-[20px] bg-[#0F2540] text-white p-6 flex gap-4">
-            <div className="w-10 h-10 rounded-xl bg-white/10 grid place-items-center shrink-0"><Microscope className="w-5 h-5" /></div>
-            <div>
+          <div className="relative rounded-[20px] text-white p-6 flex gap-4 overflow-hidden">
+            <img src={facilityPhoto("51-edible-oils-testing.webp")} alt="Oil samples and analytical testing equipment" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-[#0F2540]/65" />
+            <div className="relative w-10 h-10 rounded-xl bg-white/10 grid place-items-center shrink-0"><Microscope className="w-5 h-5" /></div>
+            <div className="relative">
               <div className="font-semibold text-[14px]">Microbiology Testing</div>
-              <div className="text-[12.5px] text-white/60 mt-1 leading-[1.5]">Total Coliforms, E. coli, Yeast & Mould, Salmonella, APC as per IS / APHA / FSSAI methods. Sterile environment, autoclaved media, incubated validation.</div>
+              <div className="text-[12.5px] text-white/70 mt-1 leading-[1.5]">Total Coliforms, E. coli, Yeast & Mould, Salmonella, APC as per IS / APHA / FSSAI methods. Sterile environment, autoclaved media, incubated validation.</div>
             </div>
           </div>
           <div className="rounded-[20px] bg-white border border-slate-200 p-6 flex gap-4">
