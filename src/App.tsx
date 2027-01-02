@@ -452,7 +452,7 @@ export default function App() {
             {
               title: "Water & Waste Water",
               subtitle: "Packaged Water IS 14543, Drinking Water IS 10500, Waste Water APHA",
-              img: facilityPhoto("04-controlled-water-bath.webp"),
+              img: facilityPhoto("54-water-analysis-service.webp"),
               tags: ["pH, TDS, Hardness", "Microbiology", "Heavy Metals"],
               icon: Droplet,
             },
