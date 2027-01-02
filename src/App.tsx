@@ -71,7 +71,7 @@ const facilityGallery = [
     title: "Leadership & facility identity",
     desc: "The people and operating identity behind the laboratory workflow.",
     photos: [
-      ["13-facility-signage.webp", "Facility entrance signage", "Facility identity"],
+      ["50-chemical-laboratory-team.webp", "Laboratory team standing in the chemical laboratory", "Facility identity"],
       ["14-lead-scientist-bioreactor.webp", "Lead scientist beside a pilot bioreactor", "Technical leadership"],
     ],
   },
