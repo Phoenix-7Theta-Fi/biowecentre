@@ -739,7 +739,7 @@ export default function App() {
                         }} className="flex-1 px-2 text-[12px] font-medium flex items-center justify-center">
                           {s}
                         </button>
-                        <select aria-label={`${s} quantity`} value={s === "Soil" ? form.soilQuantity : s === "Edible Oils" ? form.edibleOilsQuantity : form.foodSpicesQuantity} onChange={(e) => { const quantityKey = s === "Soil" ? "soilQuantity" : s === "Edible Oils" ? "edibleOilsQuantity" : "foodSpicesQuantity"; setForm({ ...form, sample: s, [quantityKey]: e.target.value }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[54px] px-1 text-[12px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
+                        <select aria-label={`${s} quantity`} value={s === "Soil" ? form.soilQuantity : s === "Edible Oils" ? form.edibleOilsQuantity : form.foodSpicesQuantity} onChange={(e) => { const quantityKey = s === "Soil" ? "soilQuantity" : s === "Edible Oils" ? "edibleOilsQuantity" : "foodSpicesQuantity"; setForm({ ...form, sample: s, [quantityKey]: e.target.value }); setWaterOpen(false); setFeedOpen(false); setOtherOpen(false); }} className={`w-[44px] shrink-0 px-0.5 text-[11px] border-l focus:outline-none ${form.sample === s ? "bg-[#0F2540] text-white border-white/20" : "bg-white text-slate-600 border-slate-200"}`}>
                           {<option value="" disabled hidden>Qty</option>}{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
                           <option value="other">Others</option>
                         </select>
