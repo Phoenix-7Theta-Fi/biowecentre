@@ -488,7 +488,7 @@ export default function App() {
             {
               title: "Edible Oils",
               subtitle: "Quality and adulteration testing for refined, cold-pressed and cooking oils",
-              img: facilityPhoto("23-bench-fermentation-system.webp"),
+              img: facilityPhoto("51-edible-oils-testing.webp"),
               tags: ["FFA & Peroxide Value", "Iodine Value", "Adulteration"],
               icon: FlaskConical,
             },
