@@ -505,7 +505,7 @@ export default function App() {
             {
               title: "Food & Spices",
               subtitle: "Chemical and microbiological testing for food ingredients and spice products",
-              img: facilityPhoto("02-analytical-instrument.webp"),
+              img: facilityPhoto("60-food-spices-testing.webp"),
               tags: ["Moisture & Ash", "Microbiology", "Contaminants"],
               icon: Wheat,
             },
