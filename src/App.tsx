@@ -9,10 +9,18 @@ const heroFacilityImg = facilityPhoto("34-laboratory-team-workstations.webp");
 const aboutFacilityImg = facilityPhoto("35-laminar-flow-aseptic-work.webp");
 const titrationAnalysisImg = facilityPhoto("40-titration-analysis.webp");
 const reagentPreparationImg = facilityPhoto("41-reagent-sample-preparation.webp");
+const rotaryFlaskShakerImg = facilityPhoto("56-rotary-flask-shaker.webp");
+const chemicalAnalysisWorkbenchImg = facilityPhoto("57-chemical-analysis-workbench.webp");
+const sterilizerMonitoringImg = facilityPhoto("58-sterilizer-monitoring.webp");
+const laboratoryTeamOutdoorsImg = facilityPhoto("59-laboratory-team-outdoors.webp");
 const aboutFacilityImages = [
   { src: aboutFacilityImg, alt: "Technician performing aseptic work in a laminar-flow cabinet" },
   { src: titrationAnalysisImg, alt: "Technician performing titration analysis at a laboratory bench" },
   { src: reagentPreparationImg, alt: "Technician preparing reagents and samples behind laboratory glassware" },
+  { src: rotaryFlaskShakerImg, alt: "Rotary flask shaker holding colorful liquid samples" },
+  { src: chemicalAnalysisWorkbenchImg, alt: "Technicians performing chemical analysis at a laboratory workbench" },
+  { src: sterilizerMonitoringImg, alt: "Technician monitoring sterilization equipment" },
+  { src: laboratoryTeamOutdoorsImg, alt: "BIOWE laboratory team standing together outdoors" },
 ];
 const reviewFacilityImg = facilityPhoto("08-technical-review-workstation.webp");
 const teamContactImg = facilityPhoto("47-facility-exterior.webp");
