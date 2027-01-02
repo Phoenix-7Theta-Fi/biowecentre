@@ -489,7 +489,7 @@ export default function App() {
             {
               title: "Edible Oils",
               subtitle: "Quality and adulteration testing for refined, cold-pressed and cooking oils",
-              img: facilityPhoto("23-bench-fermentation-system.webp"),
+              img: facilityPhoto("52-edible-oil-pouring.webp"),
               contentPosition: "bottom-2",
               tags: ["FFA & Peroxide Value", "Iodine Value", "Adulteration"],
               icon: FlaskConical,
@@ -524,13 +524,11 @@ export default function App() {
         </div>
 
         <div className="mt-6 grid md:grid-cols-2 gap-4">
-          <div className="relative rounded-[20px] text-white p-6 flex gap-4 overflow-hidden">
-            <img src={facilityPhoto("52-edible-oil-pouring.webp")} alt="Technician pouring edible oil during laboratory analysis" className="absolute inset-0 w-full h-full object-cover object-[center_20%]" />
-            <div className="absolute inset-0 bg-[#0F2540]/45" />
-            <div className="relative w-10 h-10 rounded-xl bg-white/10 grid place-items-center shrink-0"><Microscope className="w-5 h-5" /></div>
-            <div className="relative">
+          <div className="rounded-[20px] bg-[#0F2540] text-white p-6 flex gap-4">
+            <div className="w-10 h-10 rounded-xl bg-white/10 grid place-items-center shrink-0"><Microscope className="w-5 h-5" /></div>
+            <div>
               <div className="font-semibold text-[14px]">Microbiology Testing</div>
-              <div className="text-[12.5px] text-white/70 mt-1 leading-[1.5]">Total Coliforms, E. coli, Yeast & Mould, Salmonella, APC as per IS / APHA / FSSAI methods. Sterile environment, autoclaved media, incubated validation.</div>
+              <div className="text-[12.5px] text-white/60 mt-1 leading-[1.5]">Total Coliforms, E. coli, Yeast & Mould, Salmonella, APC as per IS / APHA / FSSAI methods. Sterile environment, autoclaved media, incubated validation.</div>
             </div>
           </div>
           <div className="rounded-[20px] bg-white border border-slate-200 p-6 flex gap-4">
